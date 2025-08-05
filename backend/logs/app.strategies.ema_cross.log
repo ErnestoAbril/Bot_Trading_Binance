@@ -59,3 +59,5 @@
 2025-08-05 08:01:23,107 - app.strategies.ema_cross - INFO - EMA Cross Strategy inicializada - Fast: 9, Slow: 21, Symbol: BTCUSDT
 2025-08-05 08:02:19,330 - app.strategies.ema_cross - INFO - EMA Cross Strategy inicializada - Fast: 9, Slow: 21, Symbol: BTCUSDT
 2025-08-05 08:04:37,332 - app.strategies.ema_cross - INFO - EMA Cross Strategy inicializada - Fast: 9, Slow: 21, Symbol: BTCUSDT
+2025-08-05 11:39:49,465 - app.strategies.ema_cross - INFO - EMA Cross Strategy inicializada - Fast: 9, Slow: 21, Symbol: BTCUSDT
+2025-08-05 15:48:32,098 - app.strategies.ema_cross - INFO - EMA Cross Strategy inicializada - Fast: 9, Slow: 21, Symbol: BTCUSDT

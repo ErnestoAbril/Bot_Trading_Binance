@@ -59,6 +59,7 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
       selected: 'ema_cross',
       emaShort: 9,
       emaLong: 21,
+      confidenceThreshold: 75, // Umbral de confianza para ejecutar trades (%)
       rsiPeriod: 14,
       rsiOverbought: 70,
       rsiOversold: 30,
@@ -132,6 +133,7 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
           selected: configuration.strategy || 'ema_cross',
           emaShort: configuration.ema_short || 9,
           emaLong: configuration.ema_long || 21,
+          confidenceThreshold: configuration.confidence_threshold || 75,
           rsiPeriod: configuration.rsi_period || 14,
           rsiOverbought: configuration.rsi_overbought || 70,
           rsiOversold: configuration.rsi_oversold || 30,
@@ -195,6 +197,7 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
       strategy: config.strategy.selected || 'ema_cross',
       ema_short: config.strategy.emaShort || 9,
       ema_long: config.strategy.emaLong || 21,
+      confidence_threshold: config.strategy.confidenceThreshold || 75,
       rsi_period: config.strategy.rsiPeriod || 14,
       rsi_overbought: config.strategy.rsiOverbought || 70,
       rsi_oversold: config.strategy.rsiOversold || 30,
@@ -242,6 +245,7 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
           strategy: 'ema_cross',
           ema_short: 9,
           ema_long: 21,
+          confidence_threshold: 75,
           rsi_period: 14,
           rsi_overbought: 70,
           rsi_oversold: 30,
@@ -530,6 +534,41 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
                     value={config?.strategy?.emaLong || 21}
                     onChange={(e) => handleConfigChange('strategy', 'emaLong', parseInt(e.target.value))}
                   />
+                </Grid>
+
+                <Grid item xs={12}>
+                  <Box sx={{ px: 2 }}>
+                    <Typography gutterBottom>
+                      Umbral de Confianza: {config?.strategy?.confidenceThreshold || 75}%
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
+                      Mínimo nivel de confianza requerido para ejecutar trades (más alto = más selectivo)
+                    </Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                      <Typography variant="body2" color="text.secondary">50%</Typography>
+                      <input
+                        type="range"
+                        min="50"
+                        max="95"
+                        step="5"
+                        value={config?.strategy?.confidenceThreshold || 75}
+                        onChange={(e) => handleConfigChange('strategy', 'confidenceThreshold', parseInt(e.target.value))}
+                        style={{
+                          flex: 1,
+                          height: '8px',
+                          borderRadius: '4px',
+                          background: `linear-gradient(to right, #f44336 0%, #ff9800 50%, #4caf50 100%)`,
+                          outline: 'none',
+                          cursor: 'pointer'
+                        }}
+                      />
+                      <Typography variant="body2" color="text.secondary">95%</Typography>
+                    </Box>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
+                      <Typography variant="caption" color="text.secondary">Más Trades</Typography>
+                      <Typography variant="caption" color="text.secondary">Más Selectivo</Typography>
+                    </Box>
+                  </Box>
                 </Grid>
 
                 <Grid item xs={12} sm={4}>

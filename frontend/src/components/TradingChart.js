@@ -28,6 +28,61 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
 
   useEffect(() => {
     loadChartData();
+    
+    // Actualización simple cada 5 segundos - solo último punto
+    const interval = setInterval(async () => {
+      try {
+        console.log('Actualizando precio...');
+        const response = await fetch(`http://localhost:8000/api/v1/market/price/BTCUSDT`);
+        const data = await response.json();
+        
+        console.log('Precio recibido:', data);
+        
+        if (data.price) {
+          setChartData(prevData => {
+            if (prevData.length === 0) return prevData;
+            
+            const newData = [...prevData];
+            const currentTime = new Date();
+            
+            // Calcular EMAs simples para el nuevo punto
+            const prices = newData.map(d => d.price);
+            prices.push(parseFloat(data.price));
+            
+            // EMA simple - solo usar los últimos valores para aproximación
+            const lastPoints = Math.min(9, prices.length);
+            const recentPrices = prices.slice(-lastPoints);
+            const ema_fast = recentPrices.reduce((a, b) => a + b) / recentPrices.length;
+            
+            const lastPointsSlow = Math.min(21, prices.length);
+            const recentPricesSlow = prices.slice(-lastPointsSlow);
+            const ema_slow = recentPricesSlow.reduce((a, b) => a + b) / recentPricesSlow.length;
+            
+            // Agregar nuevo punto con EMAs calculadas
+            const newPoint = {
+              time: currentTime.toLocaleTimeString(),
+              price: parseFloat(data.price),
+              ema_fast: ema_fast,
+              ema_slow: ema_slow,
+              timestamp: data.timestamp
+            };
+            
+            // Mantener solo los últimos 50 puntos para rendimiento
+            if (newData.length >= 50) {
+              newData.shift(); // Remover el primer elemento
+            }
+            
+            newData.push(newPoint);
+            console.log('Datos actualizados, total puntos:', newData.length, 'Precio:', parseFloat(data.price));
+            return newData;
+          });
+        }
+      } catch (error) {
+        console.log('Error actualizando precio:', error);
+      }
+    }, 5000);
+    
+    return () => clearInterval(interval);
   }, [symbol]);
 
   const loadChartData = async () => {
@@ -152,10 +207,11 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
           <XAxis 
             dataKey="time" 
             tick={{ fontSize: 12 }}
-            interval="preserveStartEnd"
+            domain={['dataMin', 'dataMax']}
+            type="category"
           />
           <YAxis 
-            domain={['dataMin - 10', 'dataMax + 10']}
+            domain={['auto', 'auto']}
             tick={{ fontSize: 12 }}
           />
           <Tooltip 

@@ -275,3 +275,13 @@
 2025-08-05 08:04:33,902 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
 2025-08-05 08:04:37,331 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
 2025-08-05 08:04:37,331 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-05 11:39:46,722 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-05 11:39:49,464 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-05 11:39:49,464 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-05 15:44:59,190 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: binance GET https://api.binance.com/api/v3/klines?interval=1m&limit=100&symbol=BTCUSDT
+2025-08-05 15:44:59,326 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: binance GET https://api.binance.com/api/v3/klines?interval=1m&limit=100&symbol=BTCUSDT
+2025-08-05 15:48:10,854 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-05 15:48:29,357 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-05 15:48:32,097 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-05 15:48:32,098 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-05 16:31:20,613 - app.services.binance_service - INFO - Conexión con Binance cerrada

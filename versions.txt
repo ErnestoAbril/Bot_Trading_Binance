@@ -1,0 +1,8 @@
+﻿=== HISTORIAL DE VERSIONES - Bot Trading Binance ===
+
+v1.0.1 - 2025-08-01 - Configuracion inicial
+v1.0.2 - 2025-08-02 - Credenciales configuradas  
+v1.0.3 - 2025-08-03 - WebSocket mejorado
+v1.0.4 - 2025-08-04 - Trading automatico
+v1.0.5 - 2025-08-04 - GitHub deployment
+v1.0.6 - 2025-08-05 09:20:48 - Grafico en tiempo real mejorado
