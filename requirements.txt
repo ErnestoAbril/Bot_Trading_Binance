@@ -1,0 +1,40 @@
+# Core Trading Libraries
+ccxt>=4.2.0
+pandas>=2.0.0
+numpy>=1.24.0
+pandas-ta>=0.3.14b0
+
+# Backend Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+python-multipart>=0.0.6
+
+# Data Visualization for API
+matplotlib>=3.6.0
+plotly>=5.0.0
+
+# Database
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# Real-time Communication
+aiohttp>=3.9.0
+
+# Configuration & Logging
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+loguru>=0.7.0
+
+# Authentication & Security (compatible versions)
+cryptography>=45.0.0
+pyotp>=2.9.0
+bcrypt>=4.1.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2023.0
+colorama>=0.4.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+requests>=2.31.0
