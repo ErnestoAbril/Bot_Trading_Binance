@@ -470,3 +470,6 @@
 2025-08-06 08:34:13,074 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
 2025-08-06 08:34:13,075 - app.services.binance_service - INFO - Binance Service inicializado correctamente
 2025-08-06 08:34:46,757 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:35:31,136 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:35:33,810 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:35:33,811 - app.services.binance_service - INFO - Binance Service inicializado correctamente
