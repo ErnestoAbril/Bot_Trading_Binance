@@ -405,6 +405,7 @@ function App() {
             <PortfolioPanel 
               portfolio={botStatus.portfolio}
               statistics={botStatus.statistics}
+              autoTrading={botStatus.auto_trading}
             />
           </Grid>
 

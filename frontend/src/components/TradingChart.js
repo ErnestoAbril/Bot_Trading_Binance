@@ -29,8 +29,8 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
   useEffect(() => {
     loadChartData();
     
-    // Actualización simple cada 5 segundos - solo último punto
-    const interval = setInterval(async () => {
+    // Actualización simple cada 5 segundos - solo último punto de precio
+    const priceInterval = setInterval(async () => {
       try {
         console.log('Actualizando precio...');
         const response = await fetch(`http://localhost:8000/api/v1/market/price/BTCUSDT`);
@@ -45,25 +45,17 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
             const newData = [...prevData];
             const currentTime = new Date();
             
-            // Calcular EMAs simples para el nuevo punto
-            const prices = newData.map(d => d.price);
-            prices.push(parseFloat(data.price));
+            // Para nuevos puntos en tiempo real, mantener las EMAs del último punto
+            // hasta que el backend proporcione los valores EMA actualizados correctos
+            const lastPoint = newData[newData.length - 1];
             
-            // EMA simple - solo usar los últimos valores para aproximación
-            const lastPoints = Math.min(9, prices.length);
-            const recentPrices = prices.slice(-lastPoints);
-            const ema_fast = recentPrices.reduce((a, b) => a + b) / recentPrices.length;
-            
-            const lastPointsSlow = Math.min(21, prices.length);
-            const recentPricesSlow = prices.slice(-lastPointsSlow);
-            const ema_slow = recentPricesSlow.reduce((a, b) => a + b) / recentPricesSlow.length;
-            
-            // Agregar nuevo punto con EMAs calculadas
+            // Agregar nuevo punto con precio actual - las EMAs reales vienen del backend
             const newPoint = {
               time: currentTime.toLocaleTimeString(),
               price: parseFloat(data.price),
-              ema_fast: ema_fast,
-              ema_slow: ema_slow,
+              // Mantener las EMAs del último punto hasta la próxima actualización del backend
+              ema_fast: lastPoint?.ema_fast || 0,
+              ema_slow: lastPoint?.ema_slow || 0,
               timestamp: data.timestamp
             };
             
@@ -81,8 +73,21 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
         console.log('Error actualizando precio:', error);
       }
     }, 5000);
+
+    // Actualización de EMAs cada 30 segundos - datos completos del backend
+    const emaInterval = setInterval(async () => {
+      try {
+        console.log('Actualizando EMAs del backend...');
+        await loadChartData(); // Recarga las EMAs correctas del backend
+      } catch (error) {
+        console.log('Error actualizando EMAs:', error);
+      }
+    }, 30000);
     
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(priceInterval);
+      clearInterval(emaInterval);
+    };
   }, [symbol]);
 
   const loadChartData = async () => {

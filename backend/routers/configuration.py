@@ -25,6 +25,7 @@ class TradingConfiguration(BaseModel):
     strategy: str = "ema_cross"
     ema_short: int = 9
     ema_long: int = 21
+    confidence_threshold: int = 75  # Confidence threshold for trade execution (30-95%)
     rsi_period: int = 14
     rsi_overbought: int = 70
     rsi_oversold: int = 30
@@ -119,12 +120,51 @@ async def update_configuration(config: TradingConfiguration):
         if not save_configuration(config):
             raise HTTPException(status_code=500, detail="Failed to save configuration")
         
+        # Notify strategy update (if available)
+        await update_strategy_configuration(config)
+        
         return {"message": "Configuration updated successfully", "config": config}
     
     except HTTPException:
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error updating configuration: {str(e)}")
+
+async def update_strategy_configuration(config: TradingConfiguration):
+    """Update strategy configuration in main module"""
+    try:
+        # Import here to avoid circular imports
+        import main
+        
+        # Check if services are initialized
+        if main.ema_strategy is not None and main.binance_service is not None:
+            # Create new strategy instance with updated configuration
+            from app.strategies.ema_cross import EMACrossStrategy
+            
+            new_strategy = EMACrossStrategy(
+                fast_period=config.ema_short,
+                slow_period=config.ema_long,
+                symbol=config.symbol,
+                timeframe=config.timeframe
+            )
+            
+            # Replace global strategy instance
+            main.ema_strategy = new_strategy
+            
+            # Update references in API modules
+            from app.api import trading, signals, market_data
+            signals.ema_strategy = new_strategy
+            market_data.ema_strategy = new_strategy
+            
+            # Update trading service if needed
+            if main.trading_service is not None:
+                main.trading_service.strategy = new_strategy
+            
+            print(f"🔄 Estrategia actualizada: EMA {config.ema_short}/{config.ema_long}, Symbol: {config.symbol}")
+            
+    except Exception as e:
+        print(f"Warning: No se pudo actualizar la estrategia en runtime: {e}")
+        # This is not a critical error, strategy will be updated on next restart
 
 @router.post("/configuration/reset")
 async def reset_configuration():

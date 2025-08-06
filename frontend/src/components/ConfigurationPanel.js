@@ -217,7 +217,29 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
       // Llamar a la función del componente padre
       if (onConfigurationChange) {
         await onConfigurationChange(backendConfig);
-        setAlert({ show: true, type: 'success', message: 'Configuración guardada exitosamente' });
+        
+        // Reload strategy with new configuration
+        try {
+          const reloadResponse = await fetch('http://localhost:8000/api/v1/config/reload-strategy', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            }
+          });
+          
+          if (reloadResponse.ok) {
+            const reloadData = await reloadResponse.json();
+            console.log('✅ Estrategia recargada:', reloadData);
+            setAlert({ show: true, type: 'success', message: 'Configuración guardada exitosamente. Las EMAs se han actualizado.' });
+          } else {
+            console.warn('⚠️ No se pudo recargar la estrategia');
+            setAlert({ show: true, type: 'success', message: 'Configuración guardada exitosamente (la estrategia se aplicará en el próximo reinicio).' });
+          }
+        } catch (reloadError) {
+          console.warn('⚠️ Error recargando estrategia:', reloadError);
+          setAlert({ show: true, type: 'success', message: 'Configuración guardada exitosamente (la estrategia se aplicará en el próximo reinicio).' });
+        }
+        
         setUnsavedChanges(false);
       }
     } catch (error) {
@@ -545,10 +567,10 @@ const ConfigurationPanel = ({ open, onClose, configuration, onConfigurationChang
                       Mínimo nivel de confianza requerido para ejecutar trades (más alto = más selectivo)
                     </Typography>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <Typography variant="body2" color="text.secondary">50%</Typography>
+                      <Typography variant="body2" color="text.secondary">30%</Typography>
                       <input
                         type="range"
-                        min="50"
+                        min="30"
                         max="95"
                         step="5"
                         value={config?.strategy?.confidenceThreshold || 75}
