@@ -13,13 +13,19 @@ import {
   CircularProgress,
   Alert,
   IconButton,
-  Tooltip
+  Tooltip,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button
 } from '@mui/material';
 import {
   TrendingUp,
   TrendingDown,
   Visibility,
-  Refresh
+  Refresh,
+  Close
 } from '@mui/icons-material';
 import { apiService } from '../services/api';
 
@@ -27,6 +33,11 @@ const OpenPositionsPanel = ({ currentPrice }) => {
   const [positions, setPositions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [closingPosition, setClosingPosition] = useState(null);
+  const [confirmDialog, setConfirmDialog] = useState({
+    open: false,
+    position: null
+  });
 
   const loadPositions = async () => {
     try {
@@ -115,6 +126,61 @@ const OpenPositionsPanel = ({ currentPrice }) => {
     const percentage = ((pnl / (entry_price * quantity)) * 100);
     
     return { pnl: pnl, percentage: percentage };
+  };
+
+  const closePositionManually = async (positionId) => {
+    try {
+      setClosingPosition(positionId);
+      setConfirmDialog({ open: false, position: null });
+      
+      const response = await fetch(`http://localhost:8000/api/v1/trading/positions/${positionId}/close`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        // Calcular información de fees
+        const totalFees = data.close_result?.total_fees || 0;
+        const pnl = data.close_result?.pnl_usdt || 0;
+        const pnlAfterFees = pnl; // Ya está descontado en el backend
+        
+        // Mostrar mensaje de éxito detallado
+        alert(`✅ Posición cerrada exitosamente!\n\n📊 Detalles del cierre:\n• Precio de cierre: ${formatPrice(data.close_price)}\n• P&L Bruto: ${pnl >= 0 ? '+' : ''}${formatPrice(Math.abs(pnl))}\n• Total Fees: ${formatPrice(totalFees)} (spread + comisiones)\n• P&L Neto: ${pnlAfterFees >= 0 ? '+' : ''}${formatPrice(Math.abs(pnlAfterFees))}\n• Resultado: ${pnlAfterFees >= 0 ? 'Ganancia' : 'Pérdida'}\n\n💡 Los fees incluyen spread y comisiones de entrada y salida\n¡La posición ha sido cerrada manualmente!`);
+        
+        // Recargar posiciones inmediatamente
+        await loadPositions();
+      } else {
+        const errorMsg = data.detail || data.message || 'Error desconocido';
+        alert(`❌ Error al cerrar posición:\n\n${errorMsg}\n\nPor favor, intenta nuevamente.`);
+        console.error('API Error:', data);
+      }
+    } catch (err) {
+      console.error('Network Error closing position:', err);
+      alert(`❌ Error de conexión:\n\nNo se pudo conectar con el servidor.\nVerifica que el backend esté funcionando y vuelve a intentar.`);
+    } finally {
+      setClosingPosition(null);
+    }
+  };
+
+  const handleClosePositionClick = (position) => {
+    setConfirmDialog({
+      open: true,
+      position: position
+    });
+  };
+
+  const handleConfirmClose = () => {
+    if (confirmDialog.position) {
+      closePositionManually(confirmDialog.position.id);
+    }
+  };
+
+  const handleCancelClose = () => {
+    setConfirmDialog({ open: false, position: null });
   };
 
   if (loading) {
@@ -246,11 +312,27 @@ const OpenPositionsPanel = ({ currentPrice }) => {
                     </TableCell>
                     
                     <TableCell>
-                      <Tooltip title="Ver detalles">
-                        <IconButton size="small">
-                          <Visibility fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
+                      <Box display="flex" gap={0.5}>
+                        <Tooltip title="Ver detalles">
+                          <IconButton size="small">
+                            <Visibility fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Cerrar posición manualmente">
+                          <IconButton 
+                            size="small" 
+                            color="error"
+                            onClick={() => handleClosePositionClick(position)}
+                            disabled={closingPosition === position.id}
+                          >
+                            {closingPosition === position.id ? (
+                              <CircularProgress size={16} />
+                            ) : (
+                              <Close fontSize="small" />
+                            )}
+                          </IconButton>
+                        </Tooltip>
+                      </Box>
                     </TableCell>
                   </TableRow>
                 );
@@ -267,6 +349,178 @@ const OpenPositionsPanel = ({ currentPrice }) => {
           </Typography>
         </Box>
       )}
+
+      {/* Diálogo de confirmación */}
+      <Dialog
+        open={confirmDialog.open}
+        onClose={handleCancelClose}
+        aria-labelledby="confirm-close-dialog-title"
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle 
+          id="confirm-close-dialog-title" 
+          sx={{ 
+            display: 'flex', 
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#000000', 
+            fontWeight: 'bold',
+            fontSize: '1.3rem',
+            backgroundColor: '#ffecb3',
+            borderBottom: '3px solid #ff9800',
+            padding: '20px',
+            textAlign: 'center'
+          }}
+        >
+          🚨 Confirmar Cierre de Posición
+        </DialogTitle>
+        <DialogContent sx={{ pt: 3, pb: 3 }}>
+          {confirmDialog.position && (
+            <>
+              <Typography 
+                component="div" 
+                sx={{ 
+                  mb: 3, 
+                  color: '#000000', 
+                  fontWeight: 'bold', 
+                  fontSize: '1.1rem',
+                  textAlign: 'center',
+                  padding: '16px',
+                  backgroundColor: '#e3f2fd',
+                  borderRadius: '8px',
+                  border: '2px solid #1976d2'
+                }}
+              >
+                ¿Estás seguro de que quieres cerrar esta posición <span style={{color: '#d32f2f'}}>manualmente</span>?
+              </Typography>
+              
+              <Box sx={{ 
+                bgcolor: '#ffffff', 
+                p: 3, 
+                borderRadius: 2, 
+                mb: 3, 
+                border: '2px solid #333333',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+              }}>
+                <Typography 
+                  variant="h6" 
+                  gutterBottom 
+                  sx={{ 
+                    color: '#000000', 
+                    fontWeight: 'bold',
+                    fontSize: '1.2rem',
+                    borderBottom: '2px solid #000',
+                    paddingBottom: '8px',
+                    marginBottom: '16px'
+                  }}
+                >
+                  📊 Detalles de la Posición:
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                  • <strong style={{color: '#000'}}>Tipo:</strong> <span style={{color: '#1976d2', fontWeight: 'bold'}}>{confirmDialog.position.side.toUpperCase()}</span>
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                  • <strong style={{color: '#000'}}>Precio de Entrada:</strong> <span style={{color: '#000', fontWeight: 'bold'}}>{formatPrice(confirmDialog.position.entry_price)}</span>
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                  • <strong style={{color: '#000'}}>Stop Loss:</strong> <span style={{color: '#d32f2f', fontWeight: 'bold'}}>{formatPrice(confirmDialog.position.stop_loss)}</span>
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                  • <strong style={{color: '#000'}}>Take Profit:</strong> <span style={{color: '#2e7d32', fontWeight: 'bold'}}>{formatPrice(confirmDialog.position.take_profit)}</span>
+                </Typography>
+                {currentPrice && (
+                  <>
+                    <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                      • <strong style={{color: '#000'}}>Precio Actual:</strong> <span style={{color: '#ff9800', fontWeight: 'bold'}}>{formatPrice(currentPrice)}</span>
+                    </Typography>
+                    <Typography variant="body1" sx={{ color: '#000000', mb: 1, fontSize: '1rem', fontWeight: '500' }}>
+                      • <strong style={{color: '#d32f2f'}}>Fees Estimados:</strong> <span style={{color: '#d32f2f', fontWeight: 'bold'}}>
+                        {formatPrice((confirmDialog.position.quantity * currentPrice) * 0.0015)} (0.15%)
+                      </span>
+                    </Typography>
+                  </>
+                )}
+              </Box>
+
+              <Alert 
+                severity="warning" 
+                sx={{ 
+                  mb: 3,
+                  fontSize: '1rem',
+                  fontWeight: 'bold',
+                  '& .MuiAlert-message': {
+                    color: '#000000'
+                  }
+                }}
+              >
+                ⚠️ <strong>Importante:</strong> La posición se cerrará inmediatamente al precio de mercado actual.
+              </Alert>
+
+              <Typography 
+                variant="body1" 
+                sx={{ 
+                  color: '#000000', 
+                  fontStyle: 'italic',
+                  textAlign: 'center',
+                  fontWeight: 'bold',
+                  fontSize: '1.1rem',
+                  backgroundColor: '#fff3cd',
+                  padding: '12px',
+                  borderRadius: '6px',
+                  border: '1px solid #856404'
+                }}
+              >
+                ⚠️ Esta acción no se puede deshacer.
+              </Typography>
+            </>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ padding: '20px', justifyContent: 'space-between', backgroundColor: '#f8f9fa' }}>
+          <Button 
+            onClick={handleCancelClose} 
+            color="primary" 
+            variant="outlined"
+            size="large"
+            sx={{ 
+              fontWeight: 'bold',
+              fontSize: '1rem',
+              minWidth: '140px',
+              color: '#000',
+              borderColor: '#000',
+              '&:hover': {
+                borderColor: '#333',
+                backgroundColor: '#f5f5f5'
+              }
+            }}
+          >
+            ❌ Cancelar
+          </Button>
+          <Button 
+            onClick={handleConfirmClose} 
+            color="error" 
+            variant="contained"
+            startIcon={<Close />}
+            disabled={closingPosition === confirmDialog.position?.id}
+            size="large"
+            sx={{
+              fontWeight: 'bold',
+              fontSize: '1rem',
+              minWidth: '180px',
+              backgroundColor: '#d32f2f',
+              '&:hover': {
+                backgroundColor: '#b71c1c'
+              }
+            }}
+          >
+            {closingPosition === confirmDialog.position?.id ? (
+              <CircularProgress size={20} color="inherit" />
+            ) : (
+              '✅ CERRAR POSICIÓN'
+            )}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Paper>
   );
 };

@@ -3,7 +3,7 @@
   "timeframe": "1m",
   "quantity_type": "fixed",
   "quantity_value": 50.0,
-  "max_positions": 3,
+  "max_positions": 5,
   "take_profit_enabled": true,
   "take_profit_percentage": 3.0,
   "stop_loss_enabled": true,

@@ -40,9 +40,45 @@ class PaperTradingManager:
         self.balance_usdt = float(self.settings.PAPER_BALANCE_USDT)
         self.balance_btc = float(self.settings.PAPER_BALANCE_BTC)
         
-        # Risk management settings
-        self.default_stop_loss_pct = 2.0  # 2% stop loss
-        self.default_take_profit_pct = 4.0  # 4% take profit
+        # Risk management settings - Load from configuration
+        self.load_risk_settings()
+        
+    def load_risk_settings(self):
+        """Load TP/SL settings from bot configuration"""
+        try:
+            config_file = Path("backend/config/bot_configuration.json")
+            if config_file.exists():
+                with open(config_file, 'r') as f:
+                    config = json.load(f)
+                    self.default_stop_loss_pct = config.get('stop_loss_percentage', 2.0)
+                    self.default_take_profit_pct = config.get('take_profit_percentage', 4.0)
+                    
+                    # Store full risk settings
+                    self.risk_settings = {
+                        'stop_loss_percentage': self.default_stop_loss_pct,
+                        'take_profit_percentage': self.default_take_profit_pct,
+                        'max_positions': config.get('max_positions', 3),
+                        'max_daily_trades': config.get('max_daily_trades', 50),
+                        'cooldown_period': config.get('cooldown_period', 300)
+                    }
+                    
+                    logger.info(f"📊 Risk settings loaded: SL={self.default_stop_loss_pct}% | TP={self.default_take_profit_pct}% | Max Positions={self.risk_settings['max_positions']}")
+            else:
+                # Fallback values
+                self.default_stop_loss_pct = 2.0
+                self.default_take_profit_pct = 4.0
+                self.risk_settings = {
+                    'stop_loss_percentage': 2.0,
+                    'take_profit_percentage': 4.0,
+                    'max_positions': 3,
+                    'max_daily_trades': 50,
+                    'cooldown_period': 300
+                }
+                logger.warning("⚠️ Config file not found, using default risk settings")
+        except Exception as e:
+            logger.error(f"❌ Error loading risk settings: {e}")
+            self.default_stop_loss_pct = 2.0
+            self.default_take_profit_pct = 4.0
         
         # Files for persistence
         self.positions_file = Path("backend/data/paper_positions.json")
@@ -103,6 +139,20 @@ class PaperTradingManager:
             symbol = signal["symbol"]
             trade_amount_usdt = float(self.settings.TRADE_AMOUNT)
             
+            # ⚠️ VERIFICAR LÍMITE DE POSICIONES MÁXIMAS
+            open_positions = [pos for pos in self.positions if pos.status == "open"]
+            max_positions = self.risk_settings.get("max_positions", 3)  # Default 3
+            
+            if len(open_positions) >= max_positions:
+                logger.warning(f"🚫 LÍMITE DE POSICIONES ALCANZADO: {len(open_positions)}/{max_positions} posiciones abiertas")
+                return {
+                    "success": False,
+                    "reason": "max_positions_reached",
+                    "message": f"No se puede abrir nueva posición. Límite: {max_positions}, Abiertas: {len(open_positions)}",
+                    "open_positions": len(open_positions),
+                    "max_positions": max_positions
+                }
+            
             # Calculate Stop Loss and Take Profit
             if trade_type == "BUY":
                 stop_loss = current_price * (1 - self.default_stop_loss_pct / 100)
@@ -130,8 +180,17 @@ class PaperTradingManager:
                 # For SELL positions, we reserve USDT (like margin trading)
                 self.balance_usdt -= trade_amount_usdt
             
-            # Calculate fees
-            fee_cost = (quantity * current_price) * 0.001  # 0.1% fee
+            # Calculate fees and spread
+            entry_fee = (quantity * current_price) * 0.001  # 0.1% fee
+            spread_cost = (quantity * current_price) * 0.0005  # 0.05% spread simulation
+            total_entry_cost = entry_fee + spread_cost
+            
+            # Deduct fees and spread immediately from balance
+            if trade_type.lower() == "buy":
+                self.balance_usdt -= total_entry_cost
+            else:
+                # For short positions, we need to account for borrowed BTC fees
+                self.balance_usdt -= total_entry_cost
             
             # Create position
             position = PaperPosition(
@@ -143,7 +202,7 @@ class PaperTradingManager:
                 entry_time=datetime.utcnow().isoformat(),
                 stop_loss=stop_loss,
                 take_profit=take_profit,
-                fees_paid=fee_cost
+                fees_paid=total_entry_cost  # Include both fees and spread
             )
             
             self.positions.append(position)
@@ -218,6 +277,7 @@ class PaperTradingManager:
         try:
             position.exit_price = exit_price
             position.exit_time = datetime.utcnow().isoformat()
+            position.status = "closed"  # IMPORTANTE: Marcar como cerrada
             
             # Calculate P&L
             if position.side == "buy":
@@ -231,20 +291,34 @@ class PaperTradingManager:
                 self.balance_btc += position.quantity  # Get BTC back
                 self.balance_usdt -= position.quantity * exit_price if self.balance_usdt >= position.quantity * exit_price else 0
             
-            # Apply fees
-            exit_fee = (position.quantity * exit_price) * 0.001
-            pnl_usdt -= (position.fees_paid + exit_fee)
+            # Apply fees and spread on exit
+            exit_fee = (position.quantity * exit_price) * 0.001  # 0.1% fee
+            exit_spread = (position.quantity * exit_price) * 0.0005  # 0.05% spread
+            total_exit_cost = exit_fee + exit_spread
+            
+            # Deduct total exit costs from PnL
+            pnl_usdt -= (position.fees_paid + total_exit_cost)
+            
+            # Also deduct exit costs from balance
+            if position.side == "buy":
+                self.balance_usdt -= total_exit_cost
+            else:
+                self.balance_usdt -= total_exit_cost
             
             position.pnl_usdt = pnl_usdt
             position.pnl_percentage = (pnl_usdt / (position.quantity * position.entry_price)) * 100
-            position.fees_paid += exit_fee
+            position.fees_paid += total_exit_cost  # Total fees including spread
             
             # Save to history
             self._save_trade_to_history(position)
             
+            # Save updated positions and balance
+            self._save_data()
+            
             logger.info(f"🔒 POSICIÓN CERRADA ({reason.upper()}): {position.side.upper()} {position.symbol}")
             logger.info(f"   Entrada: ${position.entry_price:.4f} | Salida: ${exit_price:.4f}")
             logger.info(f"   P&L: ${pnl_usdt:.2f} USDT ({position.pnl_percentage:.2f}%)")
+            logger.info(f"   Fees Totales: ${position.fees_paid:.2f} USDT (entrada + salida + spread)")
             logger.info(f"   Balance: {self.balance_usdt:.2f} USDT, {self.balance_btc:.6f} BTC")
             
             return {
@@ -257,6 +331,13 @@ class PaperTradingManager:
                 "exit_price": exit_price,
                 "pnl_usdt": pnl_usdt,
                 "pnl_percentage": position.pnl_percentage,
+                "total_fees": position.fees_paid,
+                "fees_breakdown": {
+                    "entry_fee": (position.quantity * position.entry_price) * 0.001,
+                    "entry_spread": (position.quantity * position.entry_price) * 0.0005,
+                    "exit_fee": exit_fee,
+                    "exit_spread": exit_spread
+                },
                 "balance_usdt": self.balance_usdt,
                 "balance_btc": self.balance_btc
             }
@@ -286,7 +367,61 @@ class PaperTradingManager:
         except Exception as e:
             logger.error(f"Error guardando al historial: {e}")
     
-    def get_portfolio_summary(self) -> Dict:
+    def get_positions_summary(self) -> Dict:
+        """Obtener resumen detallado de posiciones"""
+        open_positions = [pos for pos in self.positions if pos.status == "open"]
+        closed_positions = [pos for pos in self.positions if pos.status != "open"]
+        
+        return {
+            "total_positions": len(self.positions),
+            "open_positions": len(open_positions),
+            "closed_positions": len(closed_positions),
+            "max_positions_allowed": self.risk_settings.get("max_positions", 3),
+            "positions_by_status": {
+                "open": len([p for p in self.positions if p.status == "open"]),
+                "closed": len([p for p in self.positions if p.status == "closed"]),
+                "stopped": len([p for p in self.positions if p.status == "stopped"]),
+                "profit_taken": len([p for p in self.positions if p.status == "profit_taken"]),
+            },
+            "recent_positions": [
+                {
+                    "id": pos.id,
+                    "status": pos.status,
+                    "side": pos.side,
+                    "entry_price": pos.entry_price,
+                    "entry_time": pos.entry_time
+                }
+                for pos in sorted(self.positions, key=lambda x: x.entry_time, reverse=True)[:10]
+            ]
+        }
+
+    def cleanup_duplicate_positions(self) -> Dict:
+        """Limpiar posiciones duplicadas o inconsistentes"""
+        original_count = len(self.positions)
+        
+        # Eliminar posiciones duplicadas por ID
+        seen_ids = set()
+        unique_positions = []
+        
+        for position in self.positions:
+            if position.id not in seen_ids:
+                seen_ids.add(position.id)
+                unique_positions.append(position)
+        
+        self.positions = unique_positions
+        duplicates_removed = original_count - len(self.positions)
+        
+        # Guardar cambios si hubo duplicados
+        if duplicates_removed > 0:
+            self._save_data()
+            logger.info(f"🧹 Limpieza completada: {duplicates_removed} posiciones duplicadas eliminadas")
+        
+        return {
+            "original_count": original_count,
+            "final_count": len(self.positions),
+            "duplicates_removed": duplicates_removed,
+            "summary": self.get_positions_summary()
+        }
         """Obtener resumen del portafolio"""
         open_positions = [pos for pos in self.positions if pos.status == "open"]
         total_invested = sum(pos.quantity * pos.entry_price for pos in open_positions)
@@ -299,3 +434,55 @@ class PaperTradingManager:
             "total_portfolio_value": self.balance_usdt + total_invested,
             "positions": [asdict(pos) for pos in open_positions]
         }
+
+    async def close_position_manually(self, position_id: str, current_price: float) -> Optional[Dict]:
+        """Close a position manually at current market price"""
+        try:
+            # Find the position
+            position_to_close = None
+            for position in self.positions:
+                if position.id == position_id and position.status == "open":
+                    position_to_close = position
+                    break
+            
+            if not position_to_close:
+                logger.warning(f"⚠️ Position {position_id} not found or already closed")
+                return None
+            
+            # Close the position with "manual_close" reason
+            result = await self._close_position(position_to_close, current_price, "manual_close")
+            
+            if result:
+                logger.info(f"✅ Position {position_id} closed manually at ${current_price:.4f}")
+                
+            return result
+            
+        except Exception as e:
+            logger.error(f"❌ Error closing position manually: {e}")
+            return None
+
+    def get_open_positions_for_manual_close(self) -> List[Dict]:
+        """Get all open positions formatted for manual closing interface"""
+        try:
+            open_positions = []
+            for position in self.positions:
+                if position.status == "open":
+                    position_data = {
+                        "id": position.id,
+                        "symbol": position.symbol,
+                        "side": position.side,
+                        "quantity": position.quantity,
+                        "entry_price": position.entry_price,
+                        "entry_time": position.entry_time,
+                        "stop_loss": position.stop_loss,
+                        "take_profit": position.take_profit,
+                        "current_pnl_usdt": position.pnl_usdt,
+                        "current_pnl_percentage": position.pnl_percentage
+                    }
+                    open_positions.append(position_data)
+            
+            return open_positions
+            
+        except Exception as e:
+            logger.error(f"❌ Error getting open positions: {e}")
+            return []

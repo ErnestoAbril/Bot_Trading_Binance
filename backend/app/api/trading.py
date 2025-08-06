@@ -499,3 +499,116 @@ async def reset_paper_balance(
     except Exception as e:
         logger.error(f"Error resetting paper balance: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/positions/{position_id}/close")
+async def close_position_manually(
+    position_id: str,
+    service = Depends(get_trading_service),
+    binance = Depends(get_binance_service)
+):
+    """Close a specific position manually at current market price"""
+    try:
+        if not service.settings.PAPER_TRADING_MODE:
+            raise HTTPException(status_code=400, detail="Manual position closing currently only available in paper trading mode")
+        
+        # Get current price
+        current_price = await binance.get_current_price("BTCUSDT")
+        if not current_price:
+            raise HTTPException(status_code=500, detail="Could not get current BTC price")
+        
+        # Close the position
+        result = await service.paper_manager.close_position_manually(position_id, current_price)
+        
+        if not result:
+            raise HTTPException(status_code=404, detail=f"Position {position_id} not found or already closed")
+        
+        return {
+            "success": True,
+            "message": f"Position {position_id} closed manually",
+            "close_result": result,
+            "close_price": current_price,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error closing position manually: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions/open/manual-close")
+async def get_positions_for_manual_close(service = Depends(get_trading_service)):
+    """Get all open positions that can be closed manually"""
+    try:
+        if not service.settings.PAPER_TRADING_MODE:
+            raise HTTPException(status_code=400, detail="Manual position management only available in paper trading mode")
+        
+        positions = service.paper_manager.get_open_positions_for_manual_close()
+        
+        return {
+            "success": True,
+            "open_positions": positions,
+            "total_positions": len(positions),
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting positions for manual close: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions/summary")
+async def get_positions_summary():
+    """Get detailed summary of all positions"""
+    try:
+        if not trading_service:
+            raise HTTPException(status_code=503, detail="Trading service not initialized")
+            
+        summary = trading_service.paper_manager.get_positions_summary()
+        return {
+            "success": True,
+            "summary": summary,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        logger.error(f"Error getting positions summary: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/positions/cleanup")
+async def cleanup_positions():
+    """Clean up duplicate or inconsistent positions"""
+    try:
+        if not trading_service:
+            raise HTTPException(status_code=503, detail="Trading service not initialized")
+            
+        result = trading_service.paper_manager.cleanup_duplicate_positions()
+        return {
+            "success": True,
+            "cleanup_result": result,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        logger.error(f"Error cleaning up positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete("/positions/reset")
+async def reset_all_positions():
+    """⚠️ DANGEROUS: Reset all positions (for testing only)"""
+    try:
+        if not trading_service:
+            raise HTTPException(status_code=503, detail="Trading service not initialized")
+            
+        original_count = len(trading_service.paper_manager.positions)
+        trading_service.paper_manager.positions = []
+        trading_service.paper_manager._save_data()
+        
+        logger.warning(f"🔥 ALL POSITIONS RESET: {original_count} positions deleted")
+        
+        return {
+            "success": True,
+            "message": f"All positions reset. {original_count} positions deleted.",
+            "positions_deleted": original_count,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        logger.error(f"Error resetting positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
