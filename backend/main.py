@@ -292,6 +292,18 @@ async def signal_monitoring():
     while True:
         try:
             if trading_service and trading_service.is_active():
+                # Monitor existing positions for SL/TP
+                if settings.PAPER_TRADING_MODE and settings.AUTO_TRADING_ENABLED:
+                    closed_positions = await trading_service.monitor_positions("BTCUSDT")
+                    
+                    # Broadcast closed positions
+                    for pos in closed_positions:
+                        await manager.broadcast({
+                            "type": "position_closed",
+                            "timestamp": datetime.utcnow().isoformat(),
+                            "position": pos
+                        })
+                
                 # Check for new signals
                 signal = await trading_service.check_signals()
                 
@@ -307,6 +319,10 @@ async def signal_monitoring():
                     
                     # Execute trade if auto-trading is enabled
                     if settings.AUTO_TRADING_ENABLED:
+                        # Add risk assessment to signal
+                        risk_assessment = await trading_service.evaluate_risk_for_trade(signal)
+                        signal["risk_assessment"] = risk_assessment
+                        
                         trade_result = await trading_service.execute_trade(signal)
                         
                         if trade_result:

@@ -45,7 +45,7 @@ if (Test-Port 8000) {
     Write-Host "✅ Backend ya está corriendo en puerto 8000" -ForegroundColor Green
 } else {
     Write-Host "🔄 Iniciando backend en puerto 8000..." -ForegroundColor Cyan
-    Start-Process -FilePath "powershell" -ArgumentList "-Command", "cd '$PWD'; python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000" -WindowStyle Minimized
+    Start-Process -FilePath "powershell" -ArgumentList "-Command", "cd '$PWD\backend'; python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000" -WindowStyle Minimized
     Start-Sleep 3
     
     if (Test-Port 8000) {

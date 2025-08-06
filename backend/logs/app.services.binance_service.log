@@ -343,3 +343,130 @@
 2025-08-05 19:39:58,433 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
 2025-08-05 19:39:58,434 - app.services.binance_service - INFO - Binance Service inicializado correctamente
 2025-08-05 19:40:29,426 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:02:26,081 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:02:28,730 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:02:28,730 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:10:02,718 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:10:09,965 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:10:13,200 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:10:13,201 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:14:08,423 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: 'NoneType' object has no attribute 'getaddrinfo'
+2025-08-06 08:14:08,683 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:14:13,646 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:14:16,686 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:14:16,687 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:15:01,358 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:15:07,452 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:15:11,522 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:15:11,523 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:15:11,793 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:15:16,463 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:15:19,483 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:15:19,484 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:15:19,740 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:15:24,041 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:15:27,042 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:15:27,043 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:15:27,309 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:15:31,359 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:15:34,505 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:15:34,506 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:15:41,690 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:15:46,263 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:15:49,078 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:15:49,079 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:16:07,482 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:16:11,965 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:16:14,922 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:16:14,923 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:16:28,745 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:16:32,594 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:16:35,371 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:16:35,372 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:16:42,509 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:16:47,425 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:16:50,682 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:16:50,682 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:17:39,127 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: 'NoneType' object has no attribute 'getaddrinfo'
+2025-08-06 08:17:39,381 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:17:44,077 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:17:46,769 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:17:46,770 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:18:13,229 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:18:36,926 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:18:40,608 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:18:40,609 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:26:13,890 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:26:20,742 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:26:24,664 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:26:24,664 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:26:24,936 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:26:30,613 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:26:33,429 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:26:33,430 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:26:48,039 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:26:54,712 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:27:00,048 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:27:00,049 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:27:00,319 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:27:05,751 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:27:08,590 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:27:08,591 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:27:32,994 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:27:39,378 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:27:44,614 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:27:44,615 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:27:44,898 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:27:53,188 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:27:56,092 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:27:57,663 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:27:57,664 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:27:59,537 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:27:59,537 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:28:00,093 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:28:21,861 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: 'NoneType' object has no attribute 'getaddrinfo'
+2025-08-06 08:28:22,112 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:28:27,357 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:28:30,534 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:28:30,535 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:28:30,806 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:28:35,084 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:28:38,961 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:28:38,962 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:30:32,609 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:30:35,242 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:30:35,242 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:30:35,807 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:30:54,720 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:30:59,861 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:31:02,791 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:31:02,792 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:31:16,563 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:31:22,696 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:31:26,605 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:31:26,606 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:31:32,548 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:31:37,421 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:31:41,221 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:31:41,221 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:31:41,483 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:31:47,800 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:31:51,858 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:31:51,859 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:32:26,359 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:32:31,668 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:32:34,784 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:32:34,785 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:33:03,828 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:33:08,527 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:33:11,589 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:33:11,589 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:33:46,600 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:33:52,502 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:33:55,736 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:33:55,736 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:34:04,353 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-06 08:34:09,162 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-06 08:34:13,074 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-06 08:34:13,075 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-06 08:34:46,757 - app.services.binance_service - INFO - Conexión con Binance cerrada

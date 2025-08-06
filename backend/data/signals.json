@@ -3118,5 +3118,29 @@
     "cross_type": "bearish",
     "confidence": 0.4,
     "timeframe": "1m"
+  },
+  {
+    "type": "BUY",
+    "timestamp": "2025-08-06T13:23:54.402540",
+    "kline_timestamp": 1754486580000,
+    "symbol": "BTCUSDT",
+    "price": 113943.99,
+    "ema_fast": 113903.18002606902,
+    "ema_slow": 113903.10722702643,
+    "cross_type": "bullish",
+    "confidence": 0.4,
+    "timeframe": "1m"
+  },
+  {
+    "type": "BUY",
+    "timestamp": "2025-08-06T13:39:55.937028",
+    "kline_timestamp": 1754487540000,
+    "symbol": "BTCUSDT",
+    "price": 114039.66,
+    "ema_fast": 113899.1091412518,
+    "ema_slow": 113898.05075180579,
+    "cross_type": "bullish",
+    "confidence": 0.4,
+    "timeframe": "1m"
   }
 ]

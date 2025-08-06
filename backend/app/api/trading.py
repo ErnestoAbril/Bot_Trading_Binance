@@ -28,6 +28,21 @@ def get_binance_service():
         raise HTTPException(status_code=503, detail="Binance service not available")
     return binance_service
 
+@router.get("/portfolio")
+async def get_portfolio(service: object = Depends(get_trading_service)):
+    """Get current portfolio status (Paper Trading)"""
+    try:
+        portfolio = service.get_portfolio_status()
+        return {
+            "success": True,
+            "portfolio": portfolio,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting portfolio: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.get("/status")
 async def get_trading_status(service = Depends(get_trading_service)):
     """Get current trading status"""

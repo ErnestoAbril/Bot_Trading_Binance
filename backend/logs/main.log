@@ -8328,3 +8328,677 @@
 2025-08-05 19:40:25,312 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114016.56
 2025-08-05 19:40:29,125 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114016.55
 2025-08-05 19:40:29,162 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:02:26,080 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:02:28,732 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:02:28,732 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:02:28,733 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:02:31,561 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:35,386 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:39,186 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:42,986 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:46,796 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:50,594 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.89
+2025-08-06 08:02:54,422 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:02:58,211 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.9
+2025-08-06 08:03:02,037 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.89
+2025-08-06 08:03:05,845 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.89
+2025-08-06 08:03:09,655 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113947.89
+2025-08-06 08:03:13,480 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113939.14
+2025-08-06 08:03:17,273 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.84
+2025-08-06 08:03:21,089 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.84
+2025-08-06 08:03:24,901 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.84
+2025-08-06 08:03:28,702 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.85
+2025-08-06 08:03:32,502 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.85
+2025-08-06 08:03:36,323 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113930.85
+2025-08-06 08:03:40,133 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.66
+2025-08-06 08:03:43,945 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.65
+2025-08-06 08:03:46,600 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:03:47,739 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.65
+2025-08-06 08:03:47,934 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:03:51,530 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113952.73
+2025-08-06 08:03:55,346 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113952.72
+2025-08-06 08:03:59,129 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113952.72
+2025-08-06 08:04:02,922 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113952.73
+2025-08-06 08:04:06,714 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113959.99
+2025-08-06 08:04:10,545 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113960.0
+2025-08-06 08:04:14,336 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113959.99
+2025-08-06 08:04:18,131 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113960.0
+2025-08-06 08:04:21,953 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.95
+2025-08-06 08:04:25,750 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.96
+2025-08-06 08:04:29,578 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.96
+2025-08-06 08:04:33,391 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.95
+2025-08-06 08:04:37,206 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.96
+2025-08-06 08:04:41,022 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113966.95
+2025-08-06 08:04:44,834 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113950.01
+2025-08-06 08:04:48,657 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113934.73
+2025-08-06 08:04:52,478 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113934.72
+2025-08-06 08:04:56,267 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113934.73
+2025-08-06 08:05:00,081 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113934.73
+2025-08-06 08:05:03,950 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.54
+2025-08-06 08:05:07,780 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.53
+2025-08-06 08:05:11,574 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.53
+2025-08-06 08:05:15,384 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.53
+2025-08-06 08:05:19,216 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113910.0
+2025-08-06 08:05:23,042 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113910.0
+2025-08-06 08:05:26,879 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113909.99
+2025-08-06 08:05:30,684 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113910.0
+2025-08-06 08:05:34,489 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113909.99
+2025-08-06 08:05:38,291 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:05:42,116 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.96
+2025-08-06 08:05:45,920 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:05:49,719 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:05:53,508 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:05:57,322 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:01,098 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:04,938 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:08,747 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:12,554 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:16,382 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.96
+2025-08-06 08:06:20,198 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.96
+2025-08-06 08:06:24,003 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:27,813 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.96
+2025-08-06 08:06:31,623 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.96
+2025-08-06 08:06:35,834 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113906.95
+2025-08-06 08:06:39,657 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113900.0
+2025-08-06 08:06:43,454 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113900.0
+2025-08-06 08:06:47,255 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113900.01
+2025-08-06 08:06:51,055 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113900.0
+2025-08-06 08:06:54,840 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113899.99
+2025-08-06 08:06:59,062 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113853.01
+2025-08-06 08:07:02,879 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.63
+2025-08-06 08:07:06,690 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113864.34
+2025-08-06 08:07:10,491 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113864.33
+2025-08-06 08:07:14,302 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113882.45
+2025-08-06 08:07:18,132 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.2
+2025-08-06 08:07:21,949 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113889.9
+2025-08-06 08:07:25,780 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:29,580 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:33,384 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:37,215 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:41,012 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.98
+2025-08-06 08:07:44,816 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:48,647 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:52,450 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:07:56,279 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:08:00,078 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113894.0
+2025-08-06 08:08:03,913 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113894.0
+2025-08-06 08:08:07,727 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113894.0
+2025-08-06 08:08:11,509 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113894.0
+2025-08-06 08:08:15,321 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:08:19,116 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.99
+2025-08-06 08:08:22,931 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.01
+2025-08-06 08:08:26,756 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.86
+2025-08-06 08:08:30,573 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.85
+2025-08-06 08:08:34,371 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.86
+2025-08-06 08:08:38,182 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.86
+2025-08-06 08:08:41,995 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.85
+2025-08-06 08:08:45,818 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.85
+2025-08-06 08:08:49,620 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.92
+2025-08-06 08:08:53,418 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.92
+2025-08-06 08:08:57,219 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113875.2
+2025-08-06 08:09:01,050 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113867.98
+2025-08-06 08:09:04,846 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.58
+2025-08-06 08:09:08,662 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.58
+2025-08-06 08:09:12,442 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.57
+2025-08-06 08:09:16,248 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:09:20,059 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:09:23,871 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.99
+2025-08-06 08:09:27,684 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.99
+2025-08-06 08:09:31,490 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.99
+2025-08-06 08:09:35,314 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.99
+2025-08-06 08:09:39,136 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:09:42,952 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113868.65
+2025-08-06 08:09:46,744 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113868.65
+2025-08-06 08:09:50,966 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113869.99
+2025-08-06 08:09:54,774 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113869.99
+2025-08-06 08:09:58,591 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113870.0
+2025-08-06 08:10:02,362 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:10:02,364 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:10:02,462 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113870.0
+2025-08-06 08:10:02,463 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:10:09,964 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:10:13,203 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:10:13,203 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:10:13,204 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:10:13,210 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:10:13,227 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:10:16,038 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113870.0
+2025-08-06 08:10:19,854 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113870.0
+2025-08-06 08:10:23,657 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113868.01
+2025-08-06 08:10:27,469 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113853.09
+2025-08-06 08:10:31,293 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.32
+2025-08-06 08:10:35,112 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:10:38,938 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:10:42,755 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:10:46,569 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:10:50,375 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:10:54,187 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:10:58,002 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:11:01,837 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:11:05,643 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:11:09,477 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113840.0
+2025-08-06 08:11:13,297 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113837.72
+2025-08-06 08:11:17,088 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113835.77
+2025-08-06 08:11:20,896 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113835.77
+2025-08-06 08:11:24,714 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.3
+2025-08-06 08:11:28,530 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.19
+2025-08-06 08:11:32,346 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.19
+2025-08-06 08:11:36,146 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.2
+2025-08-06 08:11:39,938 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113868.0
+2025-08-06 08:11:43,742 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113856.63
+2025-08-06 08:11:47,555 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113853.01
+2025-08-06 08:11:51,387 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:11:55,185 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:11:59,003 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:12:02,807 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.44
+2025-08-06 08:12:06,625 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.43
+2025-08-06 08:12:10,440 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.44
+2025-08-06 08:12:14,243 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.42
+2025-08-06 08:12:18,057 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113844.44
+2025-08-06 08:12:21,871 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113842.18
+2025-08-06 08:12:25,682 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.85
+2025-08-06 08:12:29,522 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.86
+2025-08-06 08:12:33,314 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.85
+2025-08-06 08:12:37,137 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.86
+2025-08-06 08:12:40,937 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.86
+2025-08-06 08:12:44,752 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.85
+2025-08-06 08:12:48,566 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.86
+2025-08-06 08:12:52,356 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.86
+2025-08-06 08:12:56,174 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113825.85
+2025-08-06 08:12:59,985 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113839.18
+2025-08-06 08:13:03,817 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113839.17
+2025-08-06 08:13:07,606 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113839.18
+2025-08-06 08:13:11,423 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.3
+2025-08-06 08:13:15,244 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.3
+2025-08-06 08:13:19,050 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113846.29
+2025-08-06 08:13:22,863 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:13:26,666 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:13:30,463 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113856.61
+2025-08-06 08:13:34,268 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.71
+2025-08-06 08:13:38,088 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.72
+2025-08-06 08:13:41,880 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.72
+2025-08-06 08:13:45,689 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.72
+2025-08-06 08:13:49,520 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.72
+2025-08-06 08:13:53,327 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113877.72
+2025-08-06 08:13:57,127 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.86
+2025-08-06 08:14:00,945 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.2
+2025-08-06 08:14:04,738 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:08,320 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:14:08,321 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:14:08,421 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:14:13,646 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:14:16,689 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:14:16,690 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:14:16,690 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:14:16,694 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:14:16,709 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:14:19,506 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.2
+2025-08-06 08:14:23,311 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.2
+2025-08-06 08:14:27,123 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:30,914 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:34,709 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.18
+2025-08-06 08:14:38,522 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:42,340 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:46,137 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.18
+2025-08-06 08:14:49,949 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113888.19
+2025-08-06 08:14:53,769 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113889.63
+2025-08-06 08:14:57,557 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113893.51
+2025-08-06 08:15:00,932 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:15:00,937 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:15:01,067 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:15:07,452 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:15:11,526 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:15:11,526 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:15:11,528 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:15:11,532 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:15:11,552 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:15:16,462 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:15:19,485 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:15:19,486 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:15:19,486 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:15:19,487 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:15:19,518 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:15:24,041 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:15:27,046 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:15:27,047 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:15:27,047 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:15:27,049 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:15:27,079 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:15:31,359 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:15:34,510 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:15:34,510 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:15:34,510 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:15:34,513 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:15:34,544 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:15:37,333 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.47
+2025-08-06 08:15:41,152 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.48
+2025-08-06 08:15:41,306 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:15:41,307 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:15:41,423 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:15:46,263 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:15:49,081 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:15:49,081 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:15:49,082 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:15:49,084 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:15:49,110 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:15:51,911 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:15:55,732 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:15:59,563 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:16:03,369 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113847.97
+2025-08-06 08:16:07,112 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:16:07,113 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:16:07,179 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113847.97
+2025-08-06 08:16:07,226 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:16:11,965 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:16:14,925 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:16:14,926 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:16:14,926 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:16:14,928 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:16:14,957 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:16:17,781 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:16:21,604 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.31
+2025-08-06 08:16:25,389 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113848.3
+2025-08-06 08:16:28,377 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:16:28,378 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:16:28,484 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:16:32,594 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:16:35,374 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:16:35,374 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:16:35,375 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:16:35,377 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:16:35,395 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:16:38,194 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113855.41
+2025-08-06 08:16:42,019 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:16:42,150 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:16:42,152 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:16:42,251 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:16:47,424 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:16:50,685 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:16:50,685 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:16:50,686 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:16:50,689 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:16:50,708 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:16:53,496 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.02
+2025-08-06 08:16:57,327 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:17:01,129 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:17:04,919 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:17:08,751 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:17:12,560 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113876.01
+2025-08-06 08:17:16,370 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.8
+2025-08-06 08:17:20,184 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.8
+2025-08-06 08:17:23,991 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.8
+2025-08-06 08:17:27,796 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.79
+2025-08-06 08:17:31,604 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113861.79
+2025-08-06 08:17:35,414 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113855.58
+2025-08-06 08:17:39,023 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:17:39,025 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:17:39,125 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:17:44,077 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:17:46,773 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:17:46,773 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:17:46,773 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:17:46,776 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:17:46,793 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:17:49,597 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:17:53,399 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:17:57,210 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:18:01,009 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.33
+2025-08-06 08:18:04,828 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:18:08,633 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:18:12,451 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113852.34
+2025-08-06 08:18:12,857 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:18:12,858 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:18:12,969 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:18:36,926 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:18:40,611 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:18:40,612 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:18:40,612 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:18:40,968 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:18:42,988 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:18:43,444 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113835.44
+2025-08-06 08:18:47,248 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113835.45
+2025-08-06 08:18:51,059 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113847.03
+2025-08-06 08:18:54,857 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113859.99
+2025-08-06 08:18:58,676 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:02,474 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:03,001 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:19:03,003 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:19:06,289 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.68
+2025-08-06 08:19:10,100 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113865.04
+2025-08-06 08:19:12,001 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:19:13,932 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113874.37
+2025-08-06 08:19:15,533 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:19:17,749 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113874.51
+2025-08-06 08:19:21,549 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:25,393 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:29,198 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:33,004 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:36,811 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:40,600 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:44,419 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.01
+2025-08-06 08:19:48,216 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.01
+2025-08-06 08:19:52,020 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:55,843 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.0
+2025-08-06 08:19:59,649 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113860.01
+2025-08-06 08:20:03,533 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113850.6
+2025-08-06 08:20:07,348 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113850.59
+2025-08-06 08:20:11,163 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113850.6
+2025-08-06 08:20:14,998 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.36
+2025-08-06 08:20:18,811 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113891.09
+2025-08-06 08:20:22,628 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113899.21
+2025-08-06 08:20:26,441 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113899.21
+2025-08-06 08:20:30,287 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113904.99
+2025-08-06 08:20:34,114 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113904.98
+2025-08-06 08:20:37,928 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113904.99
+2025-08-06 08:20:41,722 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113904.99
+2025-08-06 08:20:45,527 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113905.0
+2025-08-06 08:20:49,339 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113915.24
+2025-08-06 08:20:53,173 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113915.24
+2025-08-06 08:20:56,962 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113910.02
+2025-08-06 08:21:00,776 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.0
+2025-08-06 08:21:04,579 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113932.0
+2025-08-06 08:21:08,384 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.73
+2025-08-06 08:21:12,639 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.73
+2025-08-06 08:21:16,464 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.73
+2025-08-06 08:21:20,295 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.73
+2025-08-06 08:21:24,096 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.74
+2025-08-06 08:21:27,903 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.74
+2025-08-06 08:21:31,732 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.74
+2025-08-06 08:21:35,551 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113933.73
+2025-08-06 08:21:39,374 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.41
+2025-08-06 08:21:43,196 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.42
+2025-08-06 08:21:47,014 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.42
+2025-08-06 08:21:50,820 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.41
+2025-08-06 08:21:54,618 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.42
+2025-08-06 08:21:58,428 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.41
+2025-08-06 08:22:02,256 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.42
+2025-08-06 08:22:06,059 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.41
+2025-08-06 08:22:09,859 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.41
+2025-08-06 08:22:13,681 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113918.42
+2025-08-06 08:22:17,486 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113932.0
+2025-08-06 08:22:21,284 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113931.99
+2025-08-06 08:22:25,097 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113932.0
+2025-08-06 08:22:28,921 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113931.99
+2025-08-06 08:22:32,717 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.74
+2025-08-06 08:22:36,522 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.74
+2025-08-06 08:22:40,345 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.74
+2025-08-06 08:22:44,156 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.73
+2025-08-06 08:22:47,968 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.73
+2025-08-06 08:22:51,776 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.73
+2025-08-06 08:22:55,592 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.74
+2025-08-06 08:22:59,395 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113926.73
+2025-08-06 08:23:03,224 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.44
+2025-08-06 08:23:07,086 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.43
+2025-08-06 08:23:10,909 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.44
+2025-08-06 08:23:14,719 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.44
+2025-08-06 08:23:18,523 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.43
+2025-08-06 08:23:22,331 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.44
+2025-08-06 08:23:26,125 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.43
+2025-08-06 08:23:29,936 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113920.44
+2025-08-06 08:23:33,774 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113925.72
+2025-08-06 08:23:37,606 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113931.03
+2025-08-06 08:23:41,420 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113931.03
+2025-08-06 08:23:45,249 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113931.04
+2025-08-06 08:23:49,071 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113937.53
+2025-08-06 08:23:52,871 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113944.0
+2025-08-06 08:23:54,707 - main - INFO - Nueva señal detectada: {'type': 'BUY', 'timestamp': '2025-08-06T13:23:54.402540', 'kline_timestamp': 1754486580000, 'symbol': 'BTCUSDT', 'price': 113943.99, 'ema_fast': 113903.18002606902, 'ema_slow': 113903.10722702643, 'cross_type': 'bullish', 'confidence': 0.4, 'timeframe': '1m', 'market_analysis': {'condition': 'analyzed', 'trend': 'bullish', 'price': 113943.99, 'ema_fast': 113903.18002606902, 'ema_slow': 113903.10722702643, 'fast_slope': 7.479187797300983, 'slow_slope': 2.2789069873979315, 'price_above_fast': True, 'price_above_slow': True, 'separation_pct': 6.39131314036519e-05}, 'risk_assessment': {'position_size_usdt': 10.0, 'available_balance': 10000.0, 'sufficient_balance': True, 'within_position_limits': True, 'risk_level': 'high', 'can_trade': True, 'recommendation': 'SKIP'}}
+2025-08-06 08:23:54,709 - main - ERROR - Error en signal_monitoring: 'TradingService' object has no attribute 'evaluate_risk_for_trade'
+2025-08-06 08:23:56,677 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113943.99
+2025-08-06 08:24:00,484 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113944.0
+2025-08-06 08:24:04,299 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:08,166 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:11,990 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:15,821 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:19,660 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:23,474 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:27,297 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.69
+2025-08-06 08:24:31,118 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.69
+2025-08-06 08:24:34,936 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.7
+2025-08-06 08:24:38,753 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.81
+2025-08-06 08:24:42,550 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.82
+2025-08-06 08:24:46,357 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113958.82
+2025-08-06 08:24:50,169 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113950.1
+2025-08-06 08:24:54,006 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113941.3
+2025-08-06 08:24:57,822 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113941.29
+2025-08-06 08:25:01,781 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.41
+2025-08-06 08:25:05,633 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.42
+2025-08-06 08:25:09,461 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.42
+2025-08-06 08:25:13,262 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.42
+2025-08-06 08:25:17,091 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.42
+2025-08-06 08:25:20,959 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113918.43
+2025-08-06 08:25:24,773 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113919.8
+2025-08-06 08:25:28,558 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113932.56
+2025-08-06 08:25:32,394 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113932.56
+2025-08-06 08:25:36,214 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113952.68
+2025-08-06 08:25:40,048 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113952.68
+2025-08-06 08:25:43,860 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113952.69
+2025-08-06 08:25:47,686 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113952.69
+2025-08-06 08:25:51,478 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113952.69
+2025-08-06 08:25:55,305 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113950.11
+2025-08-06 08:25:59,118 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113937.69
+2025-08-06 08:26:02,930 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113937.7
+2025-08-06 08:26:06,738 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113933.82
+2025-08-06 08:26:10,533 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113933.82
+2025-08-06 08:26:13,494 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:26:13,496 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:26:13,610 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:26:20,742 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:26:24,668 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:26:24,669 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:26:24,669 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:26:24,672 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:26:24,692 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:26:30,612 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:26:33,432 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:26:33,433 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:26:33,433 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:26:33,444 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:26:33,461 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:26:36,279 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113915.23
+2025-08-06 08:26:40,079 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113893.19
+2025-08-06 08:26:43,909 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113885.54
+2025-08-06 08:26:47,663 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:26:47,664 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:26:47,721 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113867.03
+2025-08-06 08:26:47,773 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:26:54,712 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:27:00,052 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:27:00,053 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:27:00,054 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:27:00,057 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:27:00,078 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:27:05,750 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:27:08,594 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:27:08,594 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:27:08,595 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:27:08,599 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:27:08,620 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:27:11,443 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.6
+2025-08-06 08:27:15,259 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.61
+2025-08-06 08:27:19,062 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.6
+2025-08-06 08:27:22,890 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.6
+2025-08-06 08:27:26,684 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.61
+2025-08-06 08:27:30,491 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113908.61
+2025-08-06 08:27:32,619 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:27:32,621 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:27:32,735 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:27:39,377 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:27:44,628 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:27:44,629 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:27:44,631 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:27:44,641 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:27:44,668 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:27:53,188 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:27:57,667 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:27:57,667 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:27:57,667 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:27:57,671 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:27:57,688 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:28:00,477 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113880.0
+2025-08-06 08:28:04,297 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113880.01
+2025-08-06 08:28:08,089 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113880.0
+2025-08-06 08:28:11,906 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113880.0
+2025-08-06 08:28:15,733 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113882.87
+2025-08-06 08:28:19,530 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113882.87
+2025-08-06 08:28:21,759 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:28:21,760 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:28:21,859 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:28:27,356 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:28:30,538 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:28:30,539 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:28:30,539 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:28:30,542 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:28:30,562 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:28:35,083 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:28:38,964 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:28:38,965 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:28:38,965 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:28:38,968 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:28:38,989 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:28:41,799 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:28:45,607 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:28:49,413 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:28:53,193 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:28:57,010 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:00,814 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:04,619 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:08,408 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:12,223 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:16,034 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:19,830 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:23,625 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:27,442 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:31,252 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:35,047 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:38,854 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.33
+2025-08-06 08:29:42,672 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:46,488 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:50,307 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:54,141 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:29:57,942 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113902.34
+2025-08-06 08:30:01,889 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113904.0
+2025-08-06 08:30:05,714 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113933.82
+2025-08-06 08:30:09,533 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113926.96
+2025-08-06 08:30:13,332 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113922.38
+2025-08-06 08:30:17,129 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113900.01
+2025-08-06 08:30:20,929 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113883.92
+2025-08-06 08:30:24,744 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.91
+2025-08-06 08:30:28,549 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.91
+2025-08-06 08:30:32,350 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.91
+2025-08-06 08:30:36,162 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113850.0
+2025-08-06 08:30:39,951 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113850.0
+2025-08-06 08:30:43,756 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113827.53
+2025-08-06 08:30:47,566 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113833.52
+2025-08-06 08:30:51,355 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113844.6
+2025-08-06 08:30:54,346 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:30:54,347 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:30:54,457 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:30:59,860 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:31:02,794 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:31:02,795 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:31:02,795 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:31:02,803 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:31:02,826 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:31:05,618 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113878.9
+2025-08-06 08:31:09,407 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113897.51
+2025-08-06 08:31:13,230 - main - INFO - Enviando analisis actualizado: bearish - Precio: 113897.52
+2025-08-06 08:31:16,206 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:31:16,207 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:31:16,309 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:31:22,695 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:31:26,608 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:31:26,609 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:31:26,609 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:31:26,612 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:31:26,634 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:31:29,424 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114007.32
+2025-08-06 08:31:32,171 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:31:32,173 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:31:32,283 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:31:37,421 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:31:41,225 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:31:41,225 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:31:41,226 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:31:41,228 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:31:41,255 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:31:47,798 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:31:51,862 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:31:51,862 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:31:51,863 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:31:51,867 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:31:51,885 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:31:54,715 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113968.01
+2025-08-06 08:31:58,522 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113994.3
+2025-08-06 08:32:02,315 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113982.87
+2025-08-06 08:32:06,116 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113962.57
+2025-08-06 08:32:09,937 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113931.41
+2025-08-06 08:32:13,735 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113993.62
+2025-08-06 08:32:17,548 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114016.4
+2025-08-06 08:32:21,348 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114016.56
+2025-08-06 08:32:25,168 - main - INFO - Enviando analisis actualizado: bullish - Precio: 114016.56
+2025-08-06 08:32:25,981 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:32:25,982 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:32:26,094 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:32:31,668 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:32:34,787 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:32:34,788 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:32:34,788 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:32:34,799 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:32:34,817 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:32:37,633 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113987.73
+2025-08-06 08:32:41,429 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113986.36
+2025-08-06 08:32:45,243 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113986.35
+2025-08-06 08:32:49,025 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113977.99
+2025-08-06 08:32:52,830 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113977.99
+2025-08-06 08:32:56,631 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113966.22
+2025-08-06 08:33:00,416 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113950.1
+2025-08-06 08:33:03,458 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:33:03,459 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:33:03,574 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:33:08,526 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:33:11,592 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:33:11,592 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:33:11,593 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:33:11,595 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:33:11,617 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:33:14,417 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113912.01
+2025-08-06 08:33:18,228 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113901.5
+2025-08-06 08:33:22,021 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113865.06
+2025-08-06 08:33:25,822 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113865.05
+2025-08-06 08:33:29,629 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113876.43
+2025-08-06 08:33:33,426 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113873.02
+2025-08-06 08:33:37,254 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113846.57
+2025-08-06 08:33:41,080 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113846.56
+2025-08-06 08:33:44,902 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113867.63
+2025-08-06 08:33:46,231 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:33:46,235 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:33:46,335 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:33:52,502 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:33:55,739 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:33:55,740 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:33:55,740 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:33:55,745 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:33:55,766 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:33:58,568 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113856.72
+2025-08-06 08:34:02,363 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113896.51
+2025-08-06 08:34:03,983 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:34:03,985 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:34:04,097 - main - INFO - Cerrando Trading Bot Backend...
+2025-08-06 08:34:09,161 - main - INFO - Iniciando Trading Bot Backend...
+2025-08-06 08:34:13,077 - main - INFO - Backend inicializado correctamente
+2025-08-06 08:34:13,078 - main - INFO - Iniciando stream de datos de mercado...
+2025-08-06 08:34:13,078 - main - INFO - Iniciando monitoreo de senales...
+2025-08-06 08:34:13,090 - main - INFO - Nueva conexión WebSocket establecida. Total: 1
+2025-08-06 08:34:13,113 - main - INFO - Nueva conexión WebSocket establecida. Total: 2
+2025-08-06 08:34:15,899 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113915.23
+2025-08-06 08:34:19,722 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113905.38
+2025-08-06 08:34:23,518 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113915.17
+2025-08-06 08:34:27,336 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113900.45
+2025-08-06 08:34:28,509 - main - INFO - Conexión WebSocket cerrada. Total: 1
+2025-08-06 08:34:28,514 - main - INFO - Conexión WebSocket cerrada. Total: 0
+2025-08-06 08:34:31,138 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113907.38
+2025-08-06 08:34:34,949 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113950.1
+2025-08-06 08:34:38,744 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113950.1
+2025-08-06 08:34:42,565 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113965.83
+2025-08-06 08:34:46,370 - main - INFO - Enviando analisis actualizado: bullish - Precio: 113965.85
+2025-08-06 08:34:46,491 - main - INFO - Cerrando Trading Bot Backend...
