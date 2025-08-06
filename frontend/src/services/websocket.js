@@ -17,8 +17,12 @@ export const useWebSocket = (url) => {
         setIsConnected(true);
         reconnectAttempts.current = 0;
         
-        // Send a ping message to keep connection alive
-        ws.current.send(JSON.stringify({ type: 'ping' }));
+        // Send a ping message to keep connection alive after a small delay
+        setTimeout(() => {
+          if (ws.current && ws.current.readyState === WebSocket.OPEN) {
+            ws.current.send(JSON.stringify({ type: 'ping' }));
+          }
+        }, 100);
       };
 
       ws.current.onmessage = (event) => {
@@ -74,9 +78,13 @@ export const useWebSocket = (url) => {
 
   const sendMessage = (message) => {
     if (ws.current && ws.current.readyState === WebSocket.OPEN) {
-      ws.current.send(message);
+      try {
+        ws.current.send(message);
+      } catch (error) {
+        console.error('Error sending WebSocket message:', error);
+      }
     } else {
-      console.warn('WebSocket is not connected');
+      console.warn('WebSocket is not connected, state:', ws.current?.readyState);
     }
   };
 

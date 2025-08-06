@@ -10,6 +10,7 @@ from typing import Dict, List, Optional, Any
 
 from app.services.binance_service import BinanceService
 from app.strategies.ema_cross import EMACrossStrategy
+from app.services.paper_trading_manager import PaperTradingManager
 from app.core.config import get_settings
 from app.utils.logger import get_logger
 
@@ -22,6 +23,9 @@ class TradingService:
         self.exchange = exchange_service
         self.strategy = strategy
         self.settings = get_settings()
+        
+        # Initialize Paper Trading Manager
+        self.paper_manager = PaperTradingManager()
         
         # Trading state
         self.active = False
@@ -59,11 +63,11 @@ class TradingService:
             return None
         
         try:
-            # Get market data
+            # Get market data (más datos para EMAs precisas)
             klines = await self.exchange.get_klines(
                 symbol=self.strategy.symbol,
                 timeframe=self.strategy.timeframe,
-                limit=100
+                limit=200  # Más datos para cálculos precisos
             )
             
             if not klines:
@@ -71,6 +75,9 @@ class TradingService:
             
             # Calculate EMAs
             ema_data = self.strategy.calculate_emas(klines)
+            
+            # Save EMA data for debugging/monitoring
+            self.strategy.last_ema_data = ema_data
             
             # Detect cross signal
             signal = self.strategy.detect_cross(ema_data)
@@ -128,7 +135,7 @@ class TradingService:
             return {"can_trade": False, "error": str(e)}
     
     async def execute_trade(self, signal: Dict) -> Optional[Dict]:
-        """Execute a trade based on signal"""
+        """Execute a trade based on signal - Paper Trading Mode"""
         if not signal or not signal.get("risk_assessment", {}).get("can_trade", False):
             logger.warning("Trade no ejecutado - No cumple criterios de riesgo")
             return None
@@ -136,66 +143,100 @@ class TradingService:
         try:
             symbol = signal["symbol"]
             trade_type = signal["type"]
-            risk_assessment = signal["risk_assessment"]
             
-            logger.info(f"Ejecutando trade {trade_type} para {symbol}")
+            logger.info(f"🔄 Ejecutando {trade_type} para {symbol} en PAPER TRADING")
             
-            # Calculate quantity based on position size
+            # Get current market price
             current_price = await self.exchange.get_current_price(symbol)
             if not current_price:
                 logger.error("No se pudo obtener precio actual")
                 return None
             
-            # For BTC/USDT, calculate BTC quantity
-            if trade_type == "BUY":
-                quantity = risk_assessment["position_size_usdt"] / current_price
+            # Use Paper Trading Manager for execution
+            if self.settings.PAPER_TRADING_MODE:
+                result = await self.paper_manager.open_position(signal, current_price)
+                
+                if result:
+                    # Create trade record compatible with existing system
+                    trade_record = {
+                        "id": result["position_id"],
+                        "timestamp": datetime.utcnow().isoformat(),
+                        "signal": signal,
+                        "symbol": symbol,
+                        "type": trade_type,
+                        "quantity": result["quantity"],
+                        "price": current_price,
+                        "value_usdt": result["quantity"] * current_price,
+                        "status": "executed",
+                        "paper_trading": True,
+                        "stop_loss": result["stop_loss"],
+                        "take_profit": result["take_profit"],
+                        "balance_usdt": result["balance_usdt"],
+                        "balance_btc": result["balance_btc"]
+                    }
+                    
+                    # Save trade record
+                    self.trades_history.append(trade_record)
+                    self.save_trade_to_file(trade_record)
+                    
+                    logger.info(f"✅ PAPER TRADE ejecutado: {result['position_id']}")
+                    return trade_record
+                
             else:
-                # For sell, we need to check BTC balance
-                balance = await self.exchange.get_account_balance()
-                quantity = balance.get('BTC', 0) * 0.95  # Sell 95% to account for fees
-            
-            if quantity < 0.00001:  # Minimum BTC quantity
-                logger.warning("Cantidad muy pequeña para operar")
+                # Real trading logic (existing code)
+                logger.warning("⚠️ REAL TRADING no implementado por seguridad")
                 return None
-            
-            # Execute market order
-            order = await self.exchange.place_market_order(
-                symbol=symbol,
-                side=trade_type.lower(),
-                amount=quantity
-            )
-            
-            if order:
-                # Create trade record
-                trade_record = {
-                    "id": order["id"],
-                    "timestamp": datetime.utcnow().isoformat(),
-                    "signal": signal,
-                    "order": order,
-                    "symbol": symbol,
-                    "type": trade_type,
-                    "quantity": quantity,
-                    "price": current_price,
-                    "value_usdt": quantity * current_price,
-                    "status": "executed"
-                }
-                
-                # Save trade record
-                self.trades_history.append(trade_record)
-                self.save_trade_to_file(trade_record)
-                
-                # Update position tracking
-                if trade_type == "BUY":
-                    self.position = "long"
-                else:
-                    self.position = None
-                
-                logger.info(f"Trade ejecutado exitosamente: {order['id']}")
-                return trade_record
             
         except Exception as e:
             logger.error(f"Error ejecutando trade: {e}")
             return None
+    
+    async def monitor_positions(self, symbol: str) -> List[Dict]:
+        """Monitor open positions and execute SL/TP"""
+        if not self.settings.PAPER_TRADING_MODE:
+            return []
+        
+        try:
+            # Get current price
+            current_price = await self.exchange.get_current_price(symbol)
+            if not current_price:
+                return []
+            
+            # Check positions for SL/TP triggers
+            closed_positions = await self.paper_manager.check_and_close_positions(current_price, symbol)
+            
+            if closed_positions:
+                logger.info(f"💰 {len(closed_positions)} posiciones cerradas automáticamente")
+                
+                # Add closed positions to trade history
+                for pos in closed_positions:
+                    trade_record = {
+                        "id": pos["position_id"],
+                        "timestamp": datetime.utcnow().isoformat(),
+                        "symbol": pos["symbol"],
+                        "type": f"CLOSE_{pos['side'].upper()}",
+                        "action": pos["reason"].upper(),
+                        "price": pos["exit_price"],
+                        "pnl_usdt": pos["pnl_usdt"],
+                        "pnl_percentage": pos["pnl_percentage"],
+                        "status": "closed",
+                        "paper_trading": True
+                    }
+                    self.trades_history.append(trade_record)
+                    self.save_trade_to_file(trade_record)
+            
+            return closed_positions
+            
+        except Exception as e:
+            logger.error(f"Error monitoreando posiciones: {e}")
+            return []
+    
+    def get_portfolio_status(self) -> Dict:
+        """Get current portfolio status"""
+        if self.settings.PAPER_TRADING_MODE:
+            return self.paper_manager.get_portfolio_summary()
+        else:
+            return {"error": "Portfolio status only available in paper trading mode"}
     
     def save_trade_to_file(self, trade: Dict):
         """Save trade to JSON file for auditing"""

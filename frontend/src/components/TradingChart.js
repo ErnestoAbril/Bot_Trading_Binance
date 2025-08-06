@@ -28,6 +28,66 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
 
   useEffect(() => {
     loadChartData();
+    
+    // Actualización simple cada 5 segundos - solo último punto de precio
+    const priceInterval = setInterval(async () => {
+      try {
+        console.log('Actualizando precio...');
+        const response = await fetch(`http://localhost:8000/api/v1/market/price/BTCUSDT`);
+        const data = await response.json();
+        
+        console.log('Precio recibido:', data);
+        
+        if (data.price) {
+          setChartData(prevData => {
+            if (prevData.length === 0) return prevData;
+            
+            const newData = [...prevData];
+            const currentTime = new Date();
+            
+            // Para nuevos puntos en tiempo real, mantener las EMAs del último punto
+            // hasta que el backend proporcione los valores EMA actualizados correctos
+            const lastPoint = newData[newData.length - 1];
+            
+            // Agregar nuevo punto con precio actual - las EMAs reales vienen del backend
+            const newPoint = {
+              time: currentTime.toLocaleTimeString(),
+              price: parseFloat(data.price),
+              // Mantener las EMAs del último punto hasta la próxima actualización del backend
+              ema_fast: lastPoint?.ema_fast || 0,
+              ema_slow: lastPoint?.ema_slow || 0,
+              timestamp: data.timestamp
+            };
+            
+            // Mantener solo los últimos 50 puntos para rendimiento
+            if (newData.length >= 50) {
+              newData.shift(); // Remover el primer elemento
+            }
+            
+            newData.push(newPoint);
+            console.log('Datos actualizados, total puntos:', newData.length, 'Precio:', parseFloat(data.price));
+            return newData;
+          });
+        }
+      } catch (error) {
+        console.log('Error actualizando precio:', error);
+      }
+    }, 5000);
+
+    // Actualización de EMAs cada 30 segundos - datos completos del backend
+    const emaInterval = setInterval(async () => {
+      try {
+        console.log('Actualizando EMAs del backend...');
+        await loadChartData(); // Recarga las EMAs correctas del backend
+      } catch (error) {
+        console.log('Error actualizando EMAs:', error);
+      }
+    }, 30000);
+    
+    return () => {
+      clearInterval(priceInterval);
+      clearInterval(emaInterval);
+    };
   }, [symbol]);
 
   const loadChartData = async () => {
@@ -152,10 +212,11 @@ const TradingChart = ({ symbol, marketData, signals, configuration }) => {
           <XAxis 
             dataKey="time" 
             tick={{ fontSize: 12 }}
-            interval="preserveStartEnd"
+            domain={['dataMin', 'dataMax']}
+            type="category"
           />
           <YAxis 
-            domain={['dataMin - 10', 'dataMax + 10']}
+            domain={['auto', 'auto']}
             tick={{ fontSize: 12 }}
           />
           <Tooltip 

@@ -3,7 +3,7 @@ Advanced Trading Bot Backend
 FastAPI application for trading bot with EMA Cross strategy
 """
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import asyncio
@@ -98,12 +98,14 @@ async def startup_event():
         binance_service = BinanceService()
         await binance_service.initialize()
         
-        # Initialize EMA Cross strategy
+        # Initialize EMA Cross strategy with configuration
+        # Get current configuration
+        from routers.configuration import current_config
         ema_strategy = EMACrossStrategy(
-            fast_period=9,
-            slow_period=21,
-            symbol="BTCUSDT",
-            timeframe="1m"
+            fast_period=current_config.ema_short,
+            slow_period=current_config.ema_long,
+            symbol=current_config.symbol,
+            timeframe=current_config.timeframe
         )
         
         # Initialize trading service
@@ -148,6 +150,58 @@ async def root():
         "status": "running",
         "timestamp": datetime.utcnow().isoformat()
     }
+
+@app.post("/api/v1/config/reload-strategy")
+async def reload_strategy():
+    """Reload strategy with current configuration"""
+    global ema_strategy, trading_service
+    
+    try:
+        # Get current configuration
+        from routers.configuration import current_config
+        
+        if binance_service is None:
+            raise HTTPException(status_code=503, detail="Binance service not available")
+        
+        # Create new strategy instance
+        new_strategy = EMACrossStrategy(
+            fast_period=current_config.ema_short,
+            slow_period=current_config.ema_long,
+            symbol=current_config.symbol,
+            timeframe=current_config.timeframe
+        )
+        
+        # Update global strategy
+        ema_strategy = new_strategy
+        
+        # Update references in API modules
+        from app.api import trading, signals, market_data
+        signals.ema_strategy = new_strategy
+        market_data.ema_strategy = new_strategy
+        
+        # Update trading service
+        if trading_service is not None:
+            trading_service.strategy = new_strategy
+        
+        logger.info(f"🔄 Estrategia recargada: EMA {current_config.ema_short}/{current_config.ema_long}")
+        
+        return {
+            "message": "Strategy reloaded successfully",
+            "config": {
+                "ema_short": current_config.ema_short,
+                "ema_long": current_config.ema_long,
+                "symbol": current_config.symbol,
+                "timeframe": current_config.timeframe
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Error reloading strategy: {e}")
+        raise HTTPException(status_code=500, detail=f"Error reloading strategy: {str(e)}")
+
+def get_current_strategy():
+    """Get current strategy instance"""
+    return ema_strategy
 
 @app.get("/health")
 async def health_check():
@@ -238,6 +292,18 @@ async def signal_monitoring():
     while True:
         try:
             if trading_service and trading_service.is_active():
+                # Monitor existing positions for SL/TP
+                if settings.PAPER_TRADING_MODE and settings.AUTO_TRADING_ENABLED:
+                    closed_positions = await trading_service.monitor_positions("BTCUSDT")
+                    
+                    # Broadcast closed positions
+                    for pos in closed_positions:
+                        await manager.broadcast({
+                            "type": "position_closed",
+                            "timestamp": datetime.utcnow().isoformat(),
+                            "position": pos
+                        })
+                
                 # Check for new signals
                 signal = await trading_service.check_signals()
                 
@@ -253,6 +319,7 @@ async def signal_monitoring():
                     
                     # Execute trade if auto-trading is enabled
                     if settings.AUTO_TRADING_ENABLED:
+                        # Risk assessment is already included in the signal from check_signals()
                         trade_result = await trading_service.execute_trade(signal)
                         
                         if trade_result:

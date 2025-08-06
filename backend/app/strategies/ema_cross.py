@@ -33,6 +33,7 @@ class EMACrossStrategy:
         self.last_signal = None
         self.last_cross_time = None
         self.signals_history = []
+        self.last_ema_data = None  # Para debug y monitoreo
         
         # Ensure data directory exists
         Path("data").mkdir(exist_ok=True)
@@ -40,17 +41,61 @@ class EMACrossStrategy:
         logger.info(f"EMA Cross Strategy inicializada - Fast: {fast_period}, Slow: {slow_period}, Symbol: {symbol}")
     
     def calculate_ema(self, prices: List[float], period: int) -> List[float]:
-        """Calculate Exponential Moving Average"""
-        if len(prices) < period:
-            return [None] * len(prices)
+        """
+        Calculate Exponential Moving Average usando la fórmula exacta de TradingView/Binance
+        EMA = (Price * 2/(period+1)) + (Previous_EMA * (1 - 2/(period+1)))
+        """
+        if len(prices) < 1:
+            return []
         
-        df = pd.DataFrame({'price': prices})
-        ema = df['price'].ewm(span=period, adjust=False).mean()
-        return ema.tolist()
+        ema_values = []
+        multiplier = 2.0 / (period + 1)
+        
+        # First EMA value is the first price (or SMA of first 'period' values)
+        if len(prices) >= period:
+            # Use SMA for the first EMA value (more accurate)
+            first_ema = sum(prices[:period]) / period
+            ema_values = [None] * (period - 1) + [first_ema]
+            
+            # Calculate subsequent EMA values
+            for i in range(period, len(prices)):
+                ema = (prices[i] * multiplier) + (ema_values[-1] * (1 - multiplier))
+                ema_values.append(ema)
+        else:
+            # Not enough data - return None values
+            ema_values = [None] * len(prices)
+        
+        return ema_values
+    
+    def verify_ema_calculation(self, prices: List[float], period: int, expected_ema: float = None) -> Dict:
+        """
+        Verificar cálculo de EMA contra valores esperados
+        Útil para debugging y calibración
+        """
+        ema_values = self.calculate_ema(prices, period)
+        
+        result = {
+            "period": period,
+            "data_points": len(prices),
+            "last_price": prices[-1] if prices else None,
+            "calculated_ema": ema_values[-1] if ema_values and ema_values[-1] is not None else None,
+            "expected_ema": expected_ema,
+            "difference": None,
+            "accuracy_percentage": None
+        }
+        
+        if expected_ema and result["calculated_ema"]:
+            result["difference"] = abs(result["calculated_ema"] - expected_ema)
+            result["accuracy_percentage"] = (1 - result["difference"] / expected_ema) * 100
+        
+        return result
     
     def calculate_emas(self, klines: List[List]) -> Dict[str, List[float]]:
         """Calculate both EMAs from klines data"""
-        if len(klines) < self.slow_period:
+        # Necesitamos más datos para EMAs precisas
+        min_required = max(self.slow_period * 2, 50)  # Al menos 50 datos o 2x el período lento
+        
+        if len(klines) < min_required:
             return {"ema_fast": [], "ema_slow": [], "prices": []}
         
         # Extract closing prices

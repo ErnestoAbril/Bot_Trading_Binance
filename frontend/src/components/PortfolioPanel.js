@@ -17,7 +17,7 @@ import {
   Assessment,
 } from '@mui/icons-material';
 
-const PortfolioPanel = ({ portfolio, statistics }) => {
+const PortfolioPanel = ({ portfolio, statistics, autoTrading }) => {
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
@@ -98,8 +98,8 @@ const PortfolioPanel = ({ portfolio, statistics }) => {
                   size="small"
                 />
                 <Chip
-                  label={portfolio.auto_trading ? 'AUTO' : 'MANUAL'}
-                  color={portfolio.auto_trading ? 'primary' : 'secondary'}
+                  label={autoTrading ? 'AUTO' : 'MANUAL'}
+                  color={autoTrading ? 'primary' : 'secondary'}
                   size="small"
                 />
               </Box>

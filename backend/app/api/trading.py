@@ -28,6 +28,190 @@ def get_binance_service():
         raise HTTPException(status_code=503, detail="Binance service not available")
     return binance_service
 
+@router.get("/portfolio")
+async def get_portfolio(service: object = Depends(get_trading_service)):
+    """Get current portfolio status (Paper Trading)"""
+    try:
+        portfolio = service.get_portfolio_status()
+        return {
+            "success": True,
+            "portfolio": portfolio,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting portfolio: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete("/positions/clean-invalid")
+async def clean_invalid_positions(service = Depends(get_trading_service)):
+    """Clean positions with quantity 0.0 (invalid positions from previous bugs)"""
+    try:
+        if not service.settings.PAPER_TRADING_MODE:
+            raise HTTPException(status_code=400, detail="This operation is only available in paper trading mode")
+            
+        # Get current positions
+        positions = service.paper_manager.positions
+        
+        # Count invalid positions (quantity == 0.0)
+        invalid_positions = [pos for pos in positions if pos.quantity == 0.0]
+        valid_positions = [pos for pos in positions if pos.quantity > 0.0]
+        
+        # Update positions list to only include valid positions
+        service.paper_manager.positions = valid_positions
+        
+        # Save updated positions
+        service.paper_manager._save_data()
+        
+        logger.info(f"Cleaned {len(invalid_positions)} invalid positions (quantity=0.0)")
+        
+        return {
+            "success": True,
+            "message": f"Cleaned {len(invalid_positions)} invalid positions",
+            "positions_removed": len(invalid_positions),
+            "positions_remaining": len(valid_positions),
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error cleaning invalid positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions/open")
+async def get_open_positions_only(service = Depends(get_trading_service)):
+    """Get only open/active positions"""
+    try:
+        if not service.settings.PAPER_TRADING_MODE:
+            return {"success": True, "positions": [], "message": "Real trading not implemented"}
+            
+        # Get only open positions
+        all_positions = service.paper_manager.positions
+        open_positions = [pos for pos in all_positions if pos.status == "open"]
+        
+        # Convert to dict for JSON serialization
+        open_positions_dict = [
+            {
+                "id": pos.id,
+                "symbol": pos.symbol,
+                "side": pos.side,
+                "entry_price": pos.entry_price,
+                "quantity": pos.quantity,
+                "entry_time": pos.entry_time,
+                "stop_loss": pos.stop_loss,
+                "take_profit": pos.take_profit,
+                "status": pos.status,
+                "exit_price": pos.exit_price,
+                "exit_time": pos.exit_time,
+                "pnl_usdt": pos.pnl_usdt,
+                "pnl_percentage": pos.pnl_percentage,
+                "fees_paid": pos.fees_paid
+            }
+            for pos in open_positions
+        ]
+        
+        # Calculate summary for open positions only
+        total_invested = sum(pos.quantity * pos.entry_price for pos in open_positions if pos.quantity > 0)
+        
+        return {
+            "success": True,
+            "positions": open_positions_dict,
+            "summary": {
+                "open_positions": len(open_positions),
+                "total_invested": round(total_invested, 2),
+                "balance_usdt": service.paper_manager.balance_usdt,
+                "total_portfolio_value": service.paper_manager.balance_usdt + total_invested
+            },
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting open positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions/closed")
+async def get_closed_positions(service = Depends(get_trading_service)):
+    """Get only closed positions (completed trades history)"""
+    try:
+        if not service.settings.PAPER_TRADING_MODE:
+            return {"success": True, "positions": [], "message": "Real trading not implemented"}
+            
+        # Get only closed positions
+        all_positions = service.paper_manager.positions
+        closed_positions = [pos for pos in all_positions if pos.status in ["closed", "stopped", "profit_taken"]]
+        
+        # Convert to dict for JSON serialization
+        closed_positions_dict = [
+            {
+                "id": pos.id,
+                "symbol": pos.symbol,
+                "side": pos.side,
+                "entry_price": pos.entry_price,
+                "quantity": pos.quantity,
+                "entry_time": pos.entry_time,
+                "exit_price": pos.exit_price,
+                "exit_time": pos.exit_time,
+                "status": pos.status,
+                "pnl_usdt": pos.pnl_usdt,
+                "pnl_percentage": pos.pnl_percentage,
+                "fees_paid": pos.fees_paid,
+                "stop_loss": pos.stop_loss,
+                "take_profit": pos.take_profit
+            }
+            for pos in closed_positions
+        ]
+        
+        # Calculate summary for closed positions
+        total_pnl = sum(pos.pnl_usdt for pos in closed_positions)
+        winning_trades = len([pos for pos in closed_positions if pos.pnl_usdt > 0])
+        total_closed = len(closed_positions)
+        
+        return {
+            "success": True,
+            "positions": closed_positions_dict,
+            "summary": {
+                "total_closed_positions": total_closed,
+                "total_pnl_usdt": round(total_pnl, 2),
+                "winning_trades": winning_trades,
+                "losing_trades": total_closed - winning_trades,
+                "win_rate": round((winning_trades / total_closed * 100) if total_closed > 0 else 0, 2)
+            },
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting closed positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions")
+async def get_open_positions(service = Depends(get_trading_service)):
+    """Get current open positions (Paper Trading)"""
+    try:
+        if service.settings.PAPER_TRADING_MODE:
+            portfolio = service.paper_manager.get_portfolio_summary()
+            return {
+                "success": True,
+                "positions": portfolio.get("positions", []),
+                "summary": {
+                    "open_positions": portfolio.get("open_positions", 0),
+                    "total_invested": portfolio.get("total_invested_usdt", 0),
+                    "balance_usdt": portfolio.get("balance_usdt", 0),
+                    "total_portfolio_value": portfolio.get("total_portfolio_value", 0)
+                },
+                "timestamp": datetime.utcnow().isoformat()
+            }
+        else:
+            # Para trading real, obtener posiciones reales
+            return {
+                "success": True,
+                "positions": [],
+                "message": "Real trading positions not implemented yet",
+                "timestamp": datetime.utcnow().isoformat()
+            }
+        
+    except Exception as e:
+        logger.error(f"Error getting positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.get("/status")
 async def get_trading_status(service = Depends(get_trading_service)):
     """Get current trading status"""
@@ -81,9 +265,43 @@ async def toggle_auto_trading(service = Depends(get_trading_service)):
 
 @router.get("/trades")
 async def get_trades_history(limit: int = 50, service = Depends(get_trading_service)):
-    """Get trades history"""
+    """Get trades history - returns all valid trades (open + closed), filtering out invalid ones"""
     try:
-        trades = service.get_recent_trades(limit)
+        if service.settings.PAPER_TRADING_MODE:
+            # Get all positions and filter out invalid ones (quantity = 0)
+            all_positions = service.paper_manager.positions
+            valid_positions = [pos for pos in all_positions if pos.quantity > 0.0]
+            
+            # Sort by entry time (newest first) and limit
+            valid_positions = sorted(valid_positions, 
+                                   key=lambda x: x.entry_time, 
+                                   reverse=True)[:limit]
+            
+            # Convert to dict format for frontend compatibility
+            trades = [
+                {
+                    "id": pos.id,
+                    "symbol": pos.symbol,
+                    "type": pos.side.upper(),  # BUY/SELL for frontend compatibility
+                    "side": pos.side,
+                    "entry_price": pos.entry_price,
+                    "quantity": pos.quantity,
+                    "entry_time": pos.entry_time,
+                    "exit_price": pos.exit_price,
+                    "exit_time": pos.exit_time,
+                    "status": pos.status,
+                    "pnl_usdt": pos.pnl_usdt,
+                    "pnl_percentage": pos.pnl_percentage,
+                    "fees_paid": pos.fees_paid,
+                    "stop_loss": pos.stop_loss,
+                    "take_profit": pos.take_profit,
+                    "value_usdt": round(pos.quantity * pos.entry_price, 2) if pos.quantity else 0.0
+                }
+                for pos in valid_positions
+            ]
+        else:
+            trades = service.get_recent_trades(limit)
+        
         return {
             "trades": trades,
             "total": len(trades),

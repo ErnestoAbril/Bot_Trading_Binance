@@ -31,6 +31,8 @@ import TradingChart from './components/TradingChart';
 import SignalsPanel from './components/SignalsPanel';
 import PortfolioPanel from './components/PortfolioPanel';
 import TradesHistory from './components/TradesHistory';
+import OpenPositionsPanel from './components/OpenPositionsPanel';
+import ClosedPositionsPanel from './components/ClosedPositionsPanel';
 import TradingModePanel from './components/TradingModePanel';
 import ConfigurationPanel from './components/ConfigurationPanel';
 import MarketAnalysisPanel from './components/MarketAnalysisPanel';
@@ -405,6 +407,7 @@ function App() {
             <PortfolioPanel 
               portfolio={botStatus.portfolio}
               statistics={botStatus.statistics}
+              autoTrading={botStatus.auto_trading}
             />
           </Grid>
 
@@ -421,9 +424,14 @@ function App() {
             />
           </Grid>
 
-          {/* Trades History */}
+          {/* Open Positions */}
           <Grid item xs={12}>
-            <TradesHistory trades={trades} />
+            <OpenPositionsPanel currentPrice={currentPrice} />
+          </Grid>
+
+          {/* Closed Positions History */}
+          <Grid item xs={12}>
+            <ClosedPositionsPanel />
           </Grid>
         </Grid>
       </Container>

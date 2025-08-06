@@ -145,25 +145,69 @@ class BinanceService:
             }
     
     async def place_market_order(self, symbol: str, side: str, amount: float) -> Optional[Dict]:
-        """Place a market order"""
+        """Place a market order - Paper Trading or Real Trading"""
         try:
             if not self.is_connected():
                 raise Exception("Not connected to Binance")
             
-            logger.info(f"📝 Colocando orden {side.upper()} para {amount} {symbol}")
+            # Check if we're in paper trading mode
+            from app.core.config import get_settings
+            settings = get_settings()
             
-            order = await self.exchange.create_market_order(
-                symbol=symbol,
-                side=side,
-                amount=amount
-            )
-            
-            logger.info(f"Orden ejecutada: {order['id']}")
-            return order
+            if settings.PAPER_TRADING_MODE:
+                return await self._place_paper_market_order(symbol, side, amount)
+            else:
+                return await self._place_real_market_order(symbol, side, amount)
             
         except Exception as e:
             logger.error(f"Error colocando orden: {e}")
             return None
+    
+    async def _place_real_market_order(self, symbol: str, side: str, amount: float) -> Optional[Dict]:
+        """Place a REAL market order on Binance"""
+        logger.info(f"� REAL TRADING: Colocando orden {side.upper()} para {amount} {symbol}")
+        
+        order = await self.exchange.create_market_order(
+            symbol=symbol,
+            side=side,
+            amount=amount
+        )
+        
+        logger.info(f"Orden real ejecutada: {order['id']}")
+        return order
+    
+    async def _place_paper_market_order(self, symbol: str, side: str, amount: float) -> Optional[Dict]:
+        """Place a PAPER (simulated) market order"""
+        import uuid
+        from datetime import datetime
+        
+        logger.info(f"📄 PAPER TRADING: Simulando orden {side.upper()} para {amount} {symbol}")
+        
+        # Get current market price
+        current_price = await self.get_current_price(symbol)
+        if not current_price:
+            raise Exception(f"No se pudo obtener precio actual para {symbol}")
+        
+        # Create simulated order
+        paper_order = {
+            "id": f"paper_{uuid.uuid4().hex[:8]}",
+            "symbol": symbol,
+            "side": side.lower(),
+            "amount": amount,
+            "price": current_price,
+            "cost": amount * current_price,
+            "status": "closed",  # Paper orders are instantly "filled"
+            "type": "market",
+            "timestamp": int(datetime.utcnow().timestamp() * 1000),
+            "datetime": datetime.utcnow().isoformat(),
+            "filled": amount,
+            "remaining": 0,
+            "fee": {"cost": (amount * current_price) * 0.001, "currency": "USDT"},  # 0.1% fee simulation
+            "paper_trade": True
+        }
+        
+        logger.info(f"✅ PAPER TRADING: Orden simulada ejecutada - ID: {paper_order['id']}, Precio: ${current_price:.4f}")
+        return paper_order
     
     async def place_limit_order(self, symbol: str, side: str, amount: float, price: float) -> Optional[Dict]:
         """Place a limit order"""
