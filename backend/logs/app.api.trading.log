@@ -1,0 +1,1 @@
+2025-08-07 17:20:03,210 - app.api.trading - ERROR - Error closing position paper_20250807_221028_4: 400: 'TradingService' object has no attribute 'save_trades_history'

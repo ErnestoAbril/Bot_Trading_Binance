@@ -320,11 +320,11 @@ async def signal_monitoring():
                     # Execute trade if auto-trading is enabled
                     if settings.AUTO_TRADING_ENABLED:
                         # Add risk assessment to signal
-                        risk_assessment = await trading_service.evaluate_risk_for_trade(signal)
+                        risk_assessment = await trading_service.assess_trade_risk(signal)
                         signal["risk_assessment"] = risk_assessment
-                        
+
                         trade_result = await trading_service.execute_trade(signal)
-                        
+
                         if trade_result:
                             await manager.broadcast({
                                 "type": "trade_executed",

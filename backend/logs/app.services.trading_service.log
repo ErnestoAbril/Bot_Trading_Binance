@@ -138,3 +138,21 @@
 2025-08-07 08:22:37,014 - app.services.trading_service - INFO - Trading Service inicializado
 2025-08-07 08:25:48,782 - app.services.trading_service - INFO - Trading Service inicializado
 2025-08-07 08:27:19,363 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 08:28:12,565 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 15:01:15,194 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 15:02:20,872 - app.services.trading_service - INFO - Trading Service iniciado
+2025-08-07 15:28:26,759 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 15:29:33,345 - app.services.trading_service - INFO - Trading Service iniciado
+2025-08-07 16:21:02,167 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 16:24:47,680 - app.services.trading_service - INFO - Trading Service iniciado
+2025-08-07 16:24:50,045 - app.services.trading_service - INFO - Auto trading desactivado
+2025-08-07 16:24:50,691 - app.services.trading_service - INFO - Auto trading activado
+2025-08-07 16:45:16,940 - app.services.trading_service - INFO - Trading Service inicializado
+2025-08-07 16:45:59,231 - app.services.trading_service - INFO - Trading Service iniciado
+2025-08-07 16:46:01,309 - app.services.trading_service - INFO - Auto trading desactivado
+2025-08-07 16:46:02,415 - app.services.trading_service - INFO - Auto trading activado
+2025-08-07 17:10:35,536 - app.services.trading_service - WARNING - Trade no ejecutado - No cumple criterios de riesgo
+2025-08-07 17:10:41,751 - app.services.trading_service - WARNING - Trade no ejecutado - No cumple criterios de riesgo
+2025-08-07 17:10:48,000 - app.services.trading_service - WARNING - Trade no ejecutado - No cumple criterios de riesgo
+2025-08-07 17:10:54,265 - app.services.trading_service - WARNING - Trade no ejecutado - No cumple criterios de riesgo
+2025-08-07 17:20:03,206 - app.services.trading_service - ERROR - Error cerrando posición paper_20250807_221028_4: 'TradingService' object has no attribute 'save_trades_history'

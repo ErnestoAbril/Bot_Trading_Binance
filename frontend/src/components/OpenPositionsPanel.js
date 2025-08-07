@@ -66,12 +66,20 @@ const OpenPositionsPanel = ({ currentPrice }) => {
   }, []);
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', {
+    if (price === undefined || price === null || isNaN(price)) return '-';
+    const absPrice = Math.abs(price);
+    const formatted = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
-    }).format(price);
+    }).format(absPrice);
+    return price < 0 ? `-${formatted}` : formatted;
+  };
+
+  const formatPercentage = (value) => {
+    if (value === undefined || value === null || isNaN(value)) return '-';
+    return `${parseFloat(value).toFixed(2)}%`;
   };
 
   const getStatusColor = (position) => {
@@ -264,37 +272,37 @@ const OpenPositionsPanel = ({ currentPrice }) => {
                     </TableCell>
                     
                     <TableCell>
-                      <Typography 
-                        variant="body2" 
-                        color="error.main"
-                        fontWeight="bold"
-                      >
-                        {formatPrice(position.stop_loss)}
-                      </Typography>
-                      <Typography 
-                        variant="caption" 
-                        color="error.main"
-                        display="block"
-                      >
-                        ({position.stop_loss_percentage}%)
-                      </Typography>
+                    <Typography 
+                      variant="body2" 
+                      color="error.main"
+                      fontWeight="bold"
+                    >
+                      {formatPrice(position.stop_loss)}
+                    </Typography>
+                    <Typography 
+                      variant="caption" 
+                      color="error.main"
+                      display="block"
+                    >
+                      ({formatPercentage(position.stop_loss_percentage)})
+                    </Typography>
                     </TableCell>
                     
                     <TableCell>
-                      <Typography 
-                        variant="body2" 
-                        color="success.main"
-                        fontWeight="bold"
-                      >
-                        {formatPrice(position.take_profit)}
-                      </Typography>
-                      <Typography 
-                        variant="caption" 
-                        color="success.main"
-                        display="block"
-                      >
-                        ({position.take_profit_percentage}%)
-                      </Typography>
+                    <Typography 
+                      variant="body2" 
+                      color="success.main"
+                      fontWeight="bold"
+                    >
+                      {formatPrice(position.take_profit)}
+                    </Typography>
+                    <Typography 
+                      variant="caption" 
+                      color="success.main"
+                      display="block"
+                    >
+                      ({formatPercentage(position.take_profit_percentage)})
+                    </Typography>
                     </TableCell>
                     
                     <TableCell>
@@ -327,7 +335,7 @@ const OpenPositionsPanel = ({ currentPrice }) => {
                     <TableCell>
                       <Box display="flex" gap={0.5}>
                         <Tooltip title="Ver detalles">
-                          <IconButton size="small">
+                          <IconButton size="small" aria-label="Ver detalles de la posición">
                             <Visibility fontSize="small" />
                           </IconButton>
                         </Tooltip>
@@ -335,6 +343,7 @@ const OpenPositionsPanel = ({ currentPrice }) => {
                           <IconButton 
                             size="small" 
                             color="error"
+                            aria-label="Cerrar posición manualmente"
                             onClick={() => handleClosePositionClick(position)}
                             disabled={closingPosition === position.id}
                           >

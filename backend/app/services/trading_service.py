@@ -23,43 +23,56 @@ class TradingService:
         self.exchange = exchange_service
         self.strategy = strategy
         self.settings = get_settings()
-        
+
         # Initialize Paper Trading Manager
         self.paper_manager = PaperTradingManager()
-        
+
         # Trading state
         self.active = False
         self.auto_trading = self.settings.AUTO_TRADING_ENABLED
         self.position = None  # Current position: None, 'long', 'short'
         self.open_orders = []
-        
+
         # Risk management
         self.max_position_size = self.settings.TRADE_AMOUNT
-        
+
         # Dynamic configuration - will be loaded from bot configuration
         self.max_open_positions = self.settings.MAX_OPEN_POSITIONS  # Fallback default
-        
+        self.confidence_threshold = 0.3  # Default fallback (30%)
+
         # Load dynamic configuration
         self._load_bot_configuration()
-        
+
         # Trade history
         self.trades_history = []
         self.load_trades_history()
-        
+
         logger.info("Trading Service inicializado")
     
     def _load_bot_configuration(self):
         """Load dynamic configuration from bot configuration file"""
         try:
             from routers.configuration import current_config
-            
+
             # Update max positions from bot configuration
             if hasattr(current_config, 'max_positions'):
                 self.max_open_positions = current_config.max_positions
                 logger.info(f"🔄 Max positions actualizado desde configuración: {self.max_open_positions}")
             else:
                 logger.warning("⚠️ max_positions no encontrado en configuración, usando valor por defecto")
-                
+
+            # Update confidence threshold from bot configuration
+            if hasattr(current_config, 'confidence_threshold'):
+                # Puede venir como int (30) o float (30.0), normalizar a 0.3
+                raw = current_config.confidence_threshold
+                if raw > 1:
+                    self.confidence_threshold = float(raw) / 100.0
+                else:
+                    self.confidence_threshold = float(raw)
+                logger.info(f"🔄 Umbral de confianza actualizado desde configuración: {self.confidence_threshold}")
+            else:
+                logger.warning("⚠️ confidence_threshold no encontrado en configuración, usando valor por defecto")
+
         except Exception as e:
             logger.warning(f"⚠️ No se pudo cargar configuración dinámica: {e}, usando valores por defecto")
     
@@ -70,11 +83,19 @@ class TradingService:
                 old_value = self.max_open_positions
                 self.max_open_positions = config['max_positions']
                 logger.info(f"🔄 Max positions actualizado: {old_value} → {self.max_open_positions}")
-                
+
             if 'trade_amount' in config:
                 self.max_position_size = config['trade_amount']
                 logger.info(f"🔄 Tamaño de posición actualizado: {self.max_position_size}")
-                
+
+            if 'confidence_threshold' in config:
+                raw = config['confidence_threshold']
+                if raw > 1:
+                    self.confidence_threshold = float(raw) / 100.0
+                else:
+                    self.confidence_threshold = float(raw)
+                logger.info(f"🔄 Umbral de confianza actualizado: {self.confidence_threshold}")
+
         except Exception as e:
             logger.error(f"Error actualizando configuración: {e}")
     
@@ -138,33 +159,35 @@ class TradingService:
         try:
             # Refresh configuration before risk assessment
             self._load_bot_configuration()
-            
+
             # Get account balance
             balance = await self.exchange.get_account_balance()
             usdt_balance = balance.get('USDT', 0)
-            
+
             # Calculate position size
             position_size = min(self.max_position_size, usdt_balance * 0.1)  # Max 10% of balance
-            
+
             # Check if we have enough balance
             sufficient_balance = usdt_balance >= position_size
-            
+
             # Check position limits - Use both open_orders and paper_manager positions
             current_open_positions = len(self.paper_manager.get_open_positions())
             current_open_orders = len(self.open_orders)
             total_open_positions = max(current_open_positions, current_open_orders)
-            
+
             within_limits = total_open_positions < self.max_open_positions
-            
+
             # Log position status for debugging
             logger.info(f"🔍 Validación de posiciones: {total_open_positions}/{self.max_open_positions} (Paper: {current_open_positions}, Orders: {current_open_orders})")
-            
+
+            # Usar el umbral de confianza dinámico
+            threshold = self.confidence_threshold
             risk_level = "low"
-            if signal['confidence'] < 0.6:
+            if signal['confidence'] < threshold:
                 risk_level = "high"
-            elif signal['confidence'] < 0.8:
+            elif signal['confidence'] < (threshold + 0.2):
                 risk_level = "medium"
-            
+
             return {
                 "position_size_usdt": position_size,
                 "available_balance": usdt_balance,
@@ -173,10 +196,10 @@ class TradingService:
                 "current_positions": total_open_positions,
                 "max_positions": self.max_open_positions,
                 "risk_level": risk_level,
-                "can_trade": sufficient_balance and within_limits,
-                "recommendation": "EXECUTE" if sufficient_balance and within_limits and signal['confidence'] > 0.6 else "SKIP"
+                "can_trade": sufficient_balance and within_limits and signal['confidence'] >= threshold,
+                "recommendation": "EXECUTE" if sufficient_balance and within_limits and signal['confidence'] >= threshold else "SKIP"
             }
-            
+
         except Exception as e:
             logger.error(f"Error evaluando riesgo: {e}")
             return {"can_trade": False, "error": str(e)}
