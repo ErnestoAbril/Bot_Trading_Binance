@@ -296,3 +296,65 @@ async def reset_paper_balance(
     except Exception as e:
         logger.error(f"Error resetting paper balance: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+# ===== ENDPOINTS PARA MANEJO DE POSICIONES =====
+
+@router.get("/positions/open")
+async def get_open_positions(service = Depends(get_trading_service)):
+    """Obtener todas las posiciones abiertas"""
+    try:
+        positions = service.get_open_positions()
+        return {
+            "success": True,
+            "positions": positions,
+            "count": len(positions),
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        logger.error(f"Error getting open positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/positions/closed")
+async def get_closed_positions(limit: int = 50, service = Depends(get_trading_service)):
+    """Obtener posiciones cerradas"""
+    try:
+        positions = service.get_closed_positions(limit)
+        return {
+            "success": True,
+            "positions": positions,
+            "count": len(positions),
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        logger.error(f"Error getting closed positions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/positions/{position_id}/close")
+async def close_position_manually(
+    position_id: str, 
+    service = Depends(get_trading_service),
+    binance = Depends(get_binance_service)
+):
+    """Cerrar una posición manualmente"""
+    try:
+        # Obtener precio actual
+        current_price = await binance.get_current_price("BTCUSDT")
+        
+        # Cerrar posición
+        result = service.close_position_manually(position_id, current_price)
+        
+        if result["success"]:
+            logger.info(f"✅ Posición {position_id} cerrada manualmente")
+            return {
+                "success": True,
+                "message": "Posición cerrada exitosamente",
+                "close_price": current_price,
+                "close_result": result["position"],
+                "timestamp": datetime.utcnow().isoformat()
+            }
+        else:
+            raise HTTPException(status_code=400, detail=result["error"])
+            
+    except Exception as e:
+        logger.error(f"Error closing position {position_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))

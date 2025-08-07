@@ -24,6 +24,9 @@ class PaperPosition:
     entry_time: str
     stop_loss: Optional[float] = None
     take_profit: Optional[float] = None
+    # Porcentajes específicos con los que se abrió esta posición
+    stop_loss_percentage: float = 0.0
+    take_profit_percentage: float = 0.0
     status: str = "open"  # 'open', 'closed', 'stopped', 'profit_taken'
     exit_price: Optional[float] = None
     exit_time: Optional[str] = None
@@ -40,9 +43,12 @@ class PaperTradingManager:
         self.balance_usdt = float(self.settings.PAPER_BALANCE_USDT)
         self.balance_btc = float(self.settings.PAPER_BALANCE_BTC)
         
-        # Risk management settings
-        self.default_stop_loss_pct = 2.0  # 2% stop loss
-        self.default_take_profit_pct = 4.0  # 4% take profit
+        # Risk management settings - will be loaded from bot configuration
+        self.default_stop_loss_pct = 2.0  # Fallback default
+        self.default_take_profit_pct = 4.0  # Fallback default
+        
+        # Load dynamic configuration
+        self._load_bot_configuration()
         
         # Files for persistence
         self.positions_file = Path("backend/data/paper_positions.json")
@@ -54,6 +60,7 @@ class PaperTradingManager:
         
         logger.info("Paper Trading Manager inicializado")
         logger.info(f"Balance inicial: {self.balance_usdt:.2f} USDT, {self.balance_btc:.6f} BTC")
+        logger.info(f"Risk Management: SL {self.default_stop_loss_pct}% | TP {self.default_take_profit_pct}%")
     
     def _load_data(self):
         """Cargar datos persistentes"""
@@ -62,8 +69,17 @@ class PaperTradingManager:
             if self.positions_file.exists():
                 with open(self.positions_file, 'r') as f:
                     positions_data = json.load(f)
+                    
+                    # Migrar datos existentes para incluir nuevos campos
+                    for pos_data in positions_data:
+                        # Agregar campos faltantes para compatibilidad hacia atrás
+                        if 'stop_loss_percentage' not in pos_data:
+                            pos_data['stop_loss_percentage'] = 2.0  # Valor por defecto histórico
+                        if 'take_profit_percentage' not in pos_data:
+                            pos_data['take_profit_percentage'] = 4.0  # Valor por defecto histórico
+                    
                     self.positions = [PaperPosition(**pos) for pos in positions_data]
-                    logger.info(f"Cargadas {len(self.positions)} posiciones")
+                    logger.info(f"Cargadas {len(self.positions)} posiciones (migradas si necesario)")
             
             # Load balance
             if self.balance_file.exists():
@@ -96,14 +112,50 @@ class PaperTradingManager:
         except Exception as e:
             logger.error(f"Error guardando datos: {e}")
     
+    def _load_bot_configuration(self):
+        """Load dynamic configuration from bot configuration file"""
+        try:
+            from routers.configuration import current_config
+            
+            # Update SL/TP percentages from bot configuration
+            if hasattr(current_config, 'stop_loss_percentage'):
+                self.default_stop_loss_pct = current_config.stop_loss_percentage
+                logger.info(f"🔄 Stop Loss actualizado desde configuración: {self.default_stop_loss_pct}%")
+            
+            if hasattr(current_config, 'take_profit_percentage'):
+                self.default_take_profit_pct = current_config.take_profit_percentage
+                logger.info(f"🔄 Take Profit actualizado desde configuración: {self.default_take_profit_pct}%")
+                
+        except Exception as e:
+            logger.warning(f"⚠️ No se pudo cargar configuración SL/TP dinámica: {e}, usando valores por defecto")
+    
+    def update_configuration(self, config: Dict):
+        """Update risk management configuration dynamically"""
+        try:
+            if 'stop_loss_percentage' in config:
+                old_value = self.default_stop_loss_pct
+                self.default_stop_loss_pct = config['stop_loss_percentage']
+                logger.info(f"🔄 Stop Loss actualizado: {old_value}% → {self.default_stop_loss_pct}%")
+                
+            if 'take_profit_percentage' in config:
+                old_value = self.default_take_profit_pct
+                self.default_take_profit_pct = config['take_profit_percentage']
+                logger.info(f"🔄 Take Profit actualizado: {old_value}% → {self.default_take_profit_pct}%")
+                
+        except Exception as e:
+            logger.error(f"Error actualizando configuración SL/TP: {e}")
+    
     async def open_position(self, signal: Dict, current_price: float) -> Optional[Dict]:
         """Abrir una nueva posición de paper trading"""
         try:
+            # Refresh configuration before opening position
+            self._load_bot_configuration()
+            
             trade_type = signal["type"]  # "BUY" o "SELL"
             symbol = signal["symbol"]
             trade_amount_usdt = float(self.settings.TRADE_AMOUNT)
             
-            # Calculate Stop Loss and Take Profit
+            # Calculate Stop Loss and Take Profit using current configuration
             if trade_type == "BUY":
                 stop_loss = current_price * (1 - self.default_stop_loss_pct / 100)
                 take_profit = current_price * (1 + self.default_take_profit_pct / 100)
@@ -144,6 +196,9 @@ class PaperTradingManager:
                 entry_time=datetime.utcnow().isoformat(),
                 stop_loss=stop_loss,
                 take_profit=take_profit,
+                # Guardar los porcentajes específicos con los que se abrió esta posición
+                stop_loss_percentage=self.default_stop_loss_pct,
+                take_profit_percentage=self.default_take_profit_pct,
                 fees_paid=fee_cost
             )
             
@@ -151,7 +206,7 @@ class PaperTradingManager:
             self._save_data()
             
             logger.info(f"🔓 POSICIÓN ABIERTA: {trade_type} {quantity:.6f} {symbol} @ ${current_price:.4f}")
-            logger.info(f"   SL: ${stop_loss:.4f} | TP: ${take_profit:.4f}")
+            logger.info(f"   SL: ${stop_loss:.4f} ({self.default_stop_loss_pct}%) | TP: ${take_profit:.4f} ({self.default_take_profit_pct}%)")
             logger.info(f"   Balance: {self.balance_usdt:.2f} USDT, {self.balance_btc:.6f} BTC")
             
             return {
@@ -163,6 +218,8 @@ class PaperTradingManager:
                 "entry_price": current_price,
                 "stop_loss": stop_loss,
                 "take_profit": take_profit,
+                "stop_loss_percentage": self.default_stop_loss_pct,
+                "take_profit_percentage": self.default_take_profit_pct,
                 "balance_usdt": self.balance_usdt,
                 "balance_btc": self.balance_btc
             }
@@ -300,3 +357,75 @@ class PaperTradingManager:
             "total_portfolio_value": self.balance_usdt + total_invested,
             "positions": [asdict(pos) for pos in open_positions]
         }
+    
+    # ===== MÉTODOS PARA FRONTEND =====
+    
+    def get_open_positions(self) -> List[Dict]:
+        """Obtener todas las posiciones abiertas para el frontend"""
+        try:
+            open_positions = [pos for pos in self.positions if pos.status == "open"]
+            return [asdict(pos) for pos in open_positions]
+        except Exception as e:
+            logger.error(f"Error obteniendo posiciones abiertas: {e}")
+            return []
+    
+    def get_closed_positions(self, limit: int = 50) -> List[Dict]:
+        """Obtener posiciones cerradas para el frontend"""
+        try:
+            closed_positions = [pos for pos in self.positions if pos.status != "open"]
+            # Ordenar por fecha de cierre (más recientes primero)
+            closed_positions.sort(key=lambda x: x.exit_time or x.entry_time, reverse=True)
+            return [asdict(pos) for pos in closed_positions[:limit]]
+        except Exception as e:
+            logger.error(f"Error obteniendo posiciones cerradas: {e}")
+            return []
+    
+    def close_position_manually(self, position_id: str, current_price: float) -> Dict:
+        """Cerrar una posición manualmente desde el frontend"""
+        try:
+            # Buscar la posición
+            position = None
+            for pos in self.positions:
+                if pos.id == position_id and pos.status == "open":
+                    position = pos
+                    break
+            
+            if not position:
+                return {
+                    "success": False,
+                    "error": f"Posición {position_id} no encontrada o ya cerrada"
+                }
+            
+            # Cerrar la posición
+            result = self._close_position(position, current_price, "manual_close")
+            
+            if result:
+                self._save_data()
+                return {
+                    "success": True,
+                    "position": {
+                        "id": position.id,
+                        "side": position.side,
+                        "symbol": position.symbol,
+                        "entry_price": position.entry_price,
+                        "exit_price": current_price,
+                        "quantity": position.quantity,
+                        "pnl_usdt": position.pnl_usdt,
+                        "pnl_percentage": position.pnl_percentage,
+                        "total_fees": position.fees_paid,
+                        "exit_time": position.exit_time,
+                        "close_reason": "manual"
+                    }
+                }
+            else:
+                return {
+                    "success": False,
+                    "error": "Error cerrando la posición"
+                }
+                
+        except Exception as e:
+            logger.error(f"Error cerrando posición manualmente {position_id}: {e}")
+            return {
+                "success": False,
+                "error": str(e)
+            }

@@ -35,13 +35,48 @@ class TradingService:
         
         # Risk management
         self.max_position_size = self.settings.TRADE_AMOUNT
-        self.max_open_positions = self.settings.MAX_OPEN_POSITIONS
+        
+        # Dynamic configuration - will be loaded from bot configuration
+        self.max_open_positions = self.settings.MAX_OPEN_POSITIONS  # Fallback default
+        
+        # Load dynamic configuration
+        self._load_bot_configuration()
         
         # Trade history
         self.trades_history = []
         self.load_trades_history()
         
         logger.info("Trading Service inicializado")
+    
+    def _load_bot_configuration(self):
+        """Load dynamic configuration from bot configuration file"""
+        try:
+            from routers.configuration import current_config
+            
+            # Update max positions from bot configuration
+            if hasattr(current_config, 'max_positions'):
+                self.max_open_positions = current_config.max_positions
+                logger.info(f"🔄 Max positions actualizado desde configuración: {self.max_open_positions}")
+            else:
+                logger.warning("⚠️ max_positions no encontrado en configuración, usando valor por defecto")
+                
+        except Exception as e:
+            logger.warning(f"⚠️ No se pudo cargar configuración dinámica: {e}, usando valores por defecto")
+    
+    def update_configuration(self, config: Dict):
+        """Update trading configuration dynamically"""
+        try:
+            if 'max_positions' in config:
+                old_value = self.max_open_positions
+                self.max_open_positions = config['max_positions']
+                logger.info(f"🔄 Max positions actualizado: {old_value} → {self.max_open_positions}")
+                
+            if 'trade_amount' in config:
+                self.max_position_size = config['trade_amount']
+                logger.info(f"🔄 Tamaño de posición actualizado: {self.max_position_size}")
+                
+        except Exception as e:
+            logger.error(f"Error actualizando configuración: {e}")
     
     def is_active(self) -> bool:
         """Check if trading service is active"""
@@ -101,6 +136,9 @@ class TradingService:
     async def assess_trade_risk(self, signal: Dict) -> Dict:
         """Assess risk for a potential trade"""
         try:
+            # Refresh configuration before risk assessment
+            self._load_bot_configuration()
+            
             # Get account balance
             balance = await self.exchange.get_account_balance()
             usdt_balance = balance.get('USDT', 0)
@@ -111,8 +149,15 @@ class TradingService:
             # Check if we have enough balance
             sufficient_balance = usdt_balance >= position_size
             
-            # Check position limits
-            within_limits = len(self.open_orders) < self.max_open_positions
+            # Check position limits - Use both open_orders and paper_manager positions
+            current_open_positions = len(self.paper_manager.get_open_positions())
+            current_open_orders = len(self.open_orders)
+            total_open_positions = max(current_open_positions, current_open_orders)
+            
+            within_limits = total_open_positions < self.max_open_positions
+            
+            # Log position status for debugging
+            logger.info(f"🔍 Validación de posiciones: {total_open_positions}/{self.max_open_positions} (Paper: {current_open_positions}, Orders: {current_open_orders})")
             
             risk_level = "low"
             if signal['confidence'] < 0.6:
@@ -125,6 +170,8 @@ class TradingService:
                 "available_balance": usdt_balance,
                 "sufficient_balance": sufficient_balance,
                 "within_position_limits": within_limits,
+                "current_positions": total_open_positions,
+                "max_positions": self.max_open_positions,
                 "risk_level": risk_level,
                 "can_trade": sufficient_balance and within_limits,
                 "recommendation": "EXECUTE" if sufficient_balance and within_limits and signal['confidence'] > 0.6 else "SKIP"
@@ -332,3 +379,57 @@ class TradingService:
         self.auto_trading = not self.auto_trading
         logger.info(f"Auto trading {'activado' if self.auto_trading else 'desactivado'}")
         return self.auto_trading
+    
+    # ===== MÉTODOS PARA MANEJO DE POSICIONES =====
+    
+    def get_open_positions(self) -> List[Dict]:
+        """Obtener todas las posiciones abiertas"""
+        try:
+            return self.paper_manager.get_open_positions()
+        except Exception as e:
+            logger.error(f"Error obteniendo posiciones abiertas: {e}")
+            return []
+    
+    def get_closed_positions(self, limit: int = 50) -> List[Dict]:
+        """Obtener posiciones cerradas"""
+        try:
+            return self.paper_manager.get_closed_positions(limit)
+        except Exception as e:
+            logger.error(f"Error obteniendo posiciones cerradas: {e}")
+            return []
+    
+    def close_position_manually(self, position_id: str, current_price: float) -> Dict:
+        """Cerrar una posición manualmente"""
+        try:
+            result = self.paper_manager.close_position_manually(position_id, current_price)
+            
+            if result["success"]:
+                # Agregar a historial de trades
+                trade_record = {
+                    "id": f"manual_close_{position_id}_{int(datetime.now().timestamp())}",
+                    "symbol": "BTCUSDT",
+                    "type": "MANUAL_CLOSE",
+                    "side": "sell" if result["position"]["side"] == "buy" else "buy",
+                    "quantity": result["position"]["quantity"],
+                    "price": current_price,
+                    "value_usdt": result["position"]["quantity"] * current_price,
+                    "timestamp": datetime.utcnow().isoformat(),
+                    "pnl_usdt": result["position"]["pnl_usdt"],
+                    "total_fees": result["position"]["total_fees"],
+                    "position_id": position_id,
+                    "close_reason": "manual"
+                }
+                
+                self.trades_history.append(trade_record)
+                self.save_trades_history()
+                
+                logger.info(f"✅ Posición {position_id} cerrada manualmente - P&L: {result['position']['pnl_usdt']:.2f} USDT")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error cerrando posición {position_id}: {e}")
+            return {
+                "success": False,
+                "error": str(e)
+            }

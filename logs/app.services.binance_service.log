@@ -1,0 +1,20 @@
+2025-08-07 08:15:49,099 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-07 08:15:54,405 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-07 08:15:54,406 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-07 08:21:46,741 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-07 08:21:57,782 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-07 08:22:05,032 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-07 08:22:05,034 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-07 08:22:25,716 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-07 08:22:32,897 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-07 08:22:38,738 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-07 08:22:38,738 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-07 08:25:31,779 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-07 08:25:43,135 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-07 08:25:48,120 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-07 08:25:48,121 - app.services.binance_service - INFO - Binance Service inicializado correctamente
+2025-08-07 08:27:03,373 - app.services.binance_service - ERROR - Error obteniendo klines para BTCUSDT: 'NoneType' object has no attribute 'getaddrinfo'
+2025-08-07 08:27:03,635 - app.services.binance_service - INFO - Conexión con Binance cerrada
+2025-08-07 08:27:13,152 - app.services.binance_service - INFO - Conectando a Binance Mainnet para datos reales...
+2025-08-07 08:27:18,538 - app.services.binance_service - INFO - Modo Paper Trading - Usando balance virtual
+2025-08-07 08:27:18,539 - app.services.binance_service - INFO - Binance Service inicializado correctamente

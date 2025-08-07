@@ -34,6 +34,7 @@ import TradesHistory from './components/TradesHistory';
 import TradingModePanel from './components/TradingModePanel';
 import ConfigurationPanel from './components/ConfigurationPanel';
 import MarketAnalysisPanel from './components/MarketAnalysisPanel';
+import OpenPositionsPanel from './components/OpenPositionsPanel';
 import configurationService from './services/configurationService';
 import { apiService } from './services/api';
 import { useWebSocket } from './services/websocket';
@@ -420,6 +421,11 @@ function App() {
               configuration={configuration}
               marketAnalysis={marketAnalysis}
             />
+          </Grid>
+
+          {/* Open Positions Panel */}
+          <Grid item xs={12} md={6}>
+            <OpenPositionsPanel currentPrice={currentPrice} />
           </Grid>
 
           {/* Trades History */}

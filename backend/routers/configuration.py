@@ -123,6 +123,9 @@ async def update_configuration(config: TradingConfiguration):
         # Notify strategy update (if available)
         await update_strategy_configuration(config)
         
+        # Notify trading service about configuration change
+        await update_trading_service_configuration(config)
+        
         return {"message": "Configuration updated successfully", "config": config}
     
     except HTTPException:
@@ -165,6 +168,34 @@ async def update_strategy_configuration(config: TradingConfiguration):
     except Exception as e:
         print(f"Warning: No se pudo actualizar la estrategia en runtime: {e}")
         # This is not a critical error, strategy will be updated on next restart
+
+async def update_trading_service_configuration(config: TradingConfiguration):
+    """Update trading service configuration"""
+    try:
+        # Import here to avoid circular imports
+        import main
+        
+        # Check if trading service is initialized
+        if main.trading_service is not None:
+            # Update trading service configuration
+            main.trading_service.update_configuration({
+                'max_positions': config.max_positions,
+                'trade_amount': config.quantity_value
+            })
+            
+            # Update paper trading manager configuration
+            if hasattr(main.trading_service, 'paper_manager') and main.trading_service.paper_manager is not None:
+                main.trading_service.paper_manager.update_configuration({
+                    'stop_loss_percentage': config.stop_loss_percentage,
+                    'take_profit_percentage': config.take_profit_percentage
+                })
+            
+            print(f"🔄 Trading service actualizado: max_positions={config.max_positions}")
+            print(f"🔄 Paper Trading actualizado: SL={config.stop_loss_percentage}% | TP={config.take_profit_percentage}%")
+            
+    except Exception as e:
+        print(f"Warning: No se pudo actualizar trading service en runtime: {e}")
+        # This is not a critical error, configuration will be updated on next restart
 
 @router.post("/configuration/reset")
 async def reset_configuration():

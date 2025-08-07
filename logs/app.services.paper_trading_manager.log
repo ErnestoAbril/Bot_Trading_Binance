@@ -1,0 +1,12 @@
+2025-08-07 08:15:54,495 - app.services.paper_trading_manager - INFO - Paper Trading Manager inicializado
+2025-08-07 08:15:54,495 - app.services.paper_trading_manager - INFO - Balance inicial: 10000.00 USDT, 0.000000 BTC
+2025-08-07 08:15:54,496 - app.services.paper_trading_manager - INFO - Risk Management: SL 1.5% | TP 3.0%
+2025-08-07 08:22:05,170 - app.services.paper_trading_manager - INFO - Paper Trading Manager inicializado
+2025-08-07 08:22:05,171 - app.services.paper_trading_manager - INFO - Balance inicial: 10000.00 USDT, 0.000000 BTC
+2025-08-07 08:22:05,173 - app.services.paper_trading_manager - INFO - Risk Management: SL 0.1% | TP 0.1%
+2025-08-07 08:22:38,795 - app.services.paper_trading_manager - INFO - Paper Trading Manager inicializado
+2025-08-07 08:22:38,796 - app.services.paper_trading_manager - INFO - Balance inicial: 10000.00 USDT, 0.000000 BTC
+2025-08-07 08:22:38,798 - app.services.paper_trading_manager - INFO - Risk Management: SL 0.1% | TP 0.1%
+2025-08-07 08:25:48,187 - app.services.paper_trading_manager - INFO - Paper Trading Manager inicializado
+2025-08-07 08:25:48,192 - app.services.paper_trading_manager - INFO - Balance inicial: 10000.00 USDT, 0.000000 BTC
+2025-08-07 08:25:48,194 - app.services.paper_trading_manager - INFO - Risk Management: SL 0.1% | TP 0.1%

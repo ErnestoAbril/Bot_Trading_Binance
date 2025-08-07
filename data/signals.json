@@ -1,0 +1,38 @@
+[
+  {
+    "type": "SELL",
+    "timestamp": "2025-08-07T14:05:04.954500",
+    "kline_timestamp": 1754575500000,
+    "symbol": "BTCUSDT",
+    "price": 116511.78,
+    "ema_fast": 116569.03117392384,
+    "ema_slow": 116570.09530278189,
+    "cross_type": "bearish",
+    "confidence": 0.4,
+    "timeframe": "1m"
+  },
+  {
+    "type": "SELL",
+    "timestamp": "2025-08-07T14:05:52.845584",
+    "kline_timestamp": 1754575500000,
+    "symbol": "BTCUSDT",
+    "price": 116461.53,
+    "ema_fast": 116558.98117392384,
+    "ema_slow": 116565.52712096371,
+    "cross_type": "bearish",
+    "confidence": 0.4,
+    "timeframe": "1m"
+  },
+  {
+    "type": "SELL",
+    "timestamp": "2025-08-07T14:05:58.408942",
+    "kline_timestamp": 1754575500000,
+    "symbol": "BTCUSDT",
+    "price": 116442.86,
+    "ema_fast": 116555.24717392384,
+    "ema_slow": 116563.82984823643,
+    "cross_type": "bearish",
+    "confidence": 0.4,
+    "timeframe": "1m"
+  }
+]
