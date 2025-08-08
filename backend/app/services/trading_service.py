@@ -444,7 +444,7 @@ class TradingService:
                 }
                 
                 self.trades_history.append(trade_record)
-                self.save_trades_history()
+                self.save_trade_to_file(trade_record)
                 
                 logger.info(f"✅ Posición {position_id} cerrada manualmente - P&L: {result['position']['pnl_usdt']:.2f} USDT")
             

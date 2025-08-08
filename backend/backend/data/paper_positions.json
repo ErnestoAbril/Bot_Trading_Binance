@@ -64,11 +64,11 @@
     "take_profit": 119685.18329,
     "stop_loss_percentage": 1.1,
     "take_profit_percentage": 2.1,
-    "status": "open",
-    "exit_price": null,
-    "exit_time": null,
-    "pnl_usdt": 0.0,
-    "pnl_percentage": 0.0,
+    "status": "closed",
+    "exit_price": 116448.12,
+    "exit_time": "2025-08-08T14:41:50.341457",
+    "pnl_usdt": -0.07614459269213106,
+    "pnl_percentage": -0.7614459269213105,
     "fees_paid": 0.01
   },
   {
@@ -82,11 +82,11 @@
     "take_profit": 119698.96678999999,
     "stop_loss_percentage": 1.1,
     "take_profit_percentage": 2.1,
-    "status": "open",
-    "exit_price": null,
-    "exit_time": null,
-    "pnl_usdt": 0.0,
-    "pnl_percentage": 0.0,
+    "status": "closed",
+    "exit_price": 116463.23,
+    "exit_time": "2025-08-08T14:41:35.077823",
+    "pnl_usdt": -0.075999647380917,
+    "pnl_percentage": -0.75999647380917,
     "fees_paid": 0.01
   }
 ]

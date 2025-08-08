@@ -1,1 +1,5 @@
 2025-08-07 17:20:03,210 - app.api.trading - ERROR - Error closing position paper_20250807_221028_4: 400: 'TradingService' object has no attribute 'save_trades_history'
+2025-08-07 18:40:37,040 - app.api.trading - ERROR - Error closing position paper_20250807_221028_4: 400: 'TradingService' object has no attribute 'save_trades_history'
+2025-08-08 09:29:41,092 - app.api.trading - ERROR - Error closing position paper_20250807_221028_4: 400: 'PaperTradingManager' object has no attribute '_close_position'
+2025-08-08 09:29:51,859 - app.api.trading - ERROR - Error closing position paper_20250807_221020_3: 400: 'PaperTradingManager' object has no attribute '_close_position'
+2025-08-08 09:30:04,062 - app.api.trading - ERROR - Error closing position paper_20250807_221028_4: 400: 'PaperTradingManager' object has no attribute '_close_position'
